@@ -23,6 +23,8 @@ export interface AdminSettings {
   telegram_chat_id: string;
   exchange_rate: number;
   risk_level: string;
+  usdt_price: number;
+  trx_price: number;
 }
 
 const DEFAULT_SETTINGS: AdminSettings = {
