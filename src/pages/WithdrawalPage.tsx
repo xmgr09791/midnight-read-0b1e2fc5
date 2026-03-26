@@ -182,9 +182,18 @@ export default function WithdrawalPage({ balance, isDemo, requireAuth, userId, u
               <span className="text-trading-red font-semibold">TDS ({tdsPercent}%)</span>
               <span className="font-mono font-bold text-trading-red">- ${tdsAmount.toFixed(2)}</span>
             </div>
-            <div className="border-t border-border pt-2 flex items-center justify-between text-sm">
-              <span className="text-muted-foreground font-semibold">You Receive</span>
-              <span className="font-mono font-bold text-trading-green text-base">${netAmount.toFixed(2)}</span>
+            <div className="border-t border-border pt-2 space-y-1.5">
+              <div className="flex items-center justify-between text-sm">
+                <span className="text-muted-foreground font-semibold">Net (USD)</span>
+                <span className="font-mono font-bold text-foreground">${netAmount.toFixed(2)}</span>
+              </div>
+              <div className="flex items-center justify-between text-sm">
+                <span className="text-trading-green font-semibold">You Receive</span>
+                <span className="font-mono font-bold text-trading-green text-base">{getReceiveAmount()}</span>
+              </div>
+              <div className="text-[10px] text-muted-foreground text-right">
+                Rate: {method === 'USDT' ? `1 USDT = ₹${usdtPrice}` : method === 'TRX' ? `1 TRX = ₹${trxPrice}` : `1 USD = ₹${usdtPrice}`}
+              </div>
             </div>
           </div>
         )}
