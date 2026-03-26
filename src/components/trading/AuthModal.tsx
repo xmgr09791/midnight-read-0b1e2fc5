@@ -130,7 +130,7 @@ export function AuthModal({ isOpen, onClose, onLogin, onRegister }: AuthModalPro
 
           <button
             type="submit"
-            disabled={loading || (mode === 'register' && !agreed)}
+            disabled={loading || (mode === 'register' && (!agreed || !ageConfirmed))}
             className="w-full h-12 rounded-xl gradient-green-btn text-primary-foreground font-bold text-sm glow-green hover:brightness-110 transition-all disabled:opacity-60 flex items-center justify-center gap-2"
           >
             {loading && <Loader2 size={16} className="animate-spin" />}
