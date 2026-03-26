@@ -122,6 +122,9 @@ const Index = () => {
           } />
           <Route path="/support" element={<SupportPage telegramSupport={adminSettings.settings.telegram_support} emailSupport={adminSettings.settings.email_support} />} />
           <Route path="/join" element={<JoinUsPage telegramChannel={adminSettings.settings.telegram_channel} telegramGroup={adminSettings.settings.telegram_group} />} />
+          <Route path="/terms" element={<TermsPage />} />
+          <Route path="/privacy" element={<PrivacyPage />} />
+          <Route path="/guide" element={<UserGuidePage />} />
           
           {/* Admin routes */}
           <Route path="/admin" element={<AdminLayout><AdminOverviewPage /></AdminLayout>} />
