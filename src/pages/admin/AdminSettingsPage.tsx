@@ -1,4 +1,4 @@
-import { Settings, IndianRupee, Coins, Zap, Building2, Gift, Send, Link2, Download, Bot, DollarSign, Percent } from 'lucide-react';
+import { Settings, IndianRupee, Coins, Zap, Building2, Gift, Send, Link2, Download, Bot, DollarSign, Percent, ToggleLeft, Power } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import type { AdminSettings } from '@/hooks/useAdminSettings';
 
