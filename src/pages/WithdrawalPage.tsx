@@ -149,8 +149,8 @@ export default function WithdrawalPage({ balance, isDemo, requireAuth, userId, u
 
         <div className="space-y-2">
           <label className="text-[10px] font-semibold text-muted-foreground uppercase tracking-[0.15em]">Withdrawal Method</label>
-          <div className="grid grid-cols-3 gap-2">
-            {METHODS.map(m => (
+          <div className={`grid grid-cols-${availableMethods.length} gap-2`}>
+            {availableMethods.map(m => (
               <button key={m.id} onClick={() => setMethod(m.id)}
                 className={`py-3 rounded-xl text-center transition-all ${
                   method === m.id ? 'bg-primary/15 border-2 border-primary/40 text-primary' : 'bg-secondary border-2 border-transparent text-muted-foreground hover:text-foreground'
