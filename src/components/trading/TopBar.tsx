@@ -1,4 +1,5 @@
 import { ChevronDown, Wallet, ArrowLeftRight, Plus, LogIn, LogOut, User, Users } from 'lucide-react';
+import { useEffect, useRef } from 'react';
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import type { AssetWithPrice } from '@/hooks/useAssetManager';
