@@ -48,6 +48,8 @@ const DEFAULT_SETTINGS: AdminSettings = {
   telegram_chat_id: '',
   exchange_rate: 92,
   risk_level: 'medium',
+  usdt_price: 93.5,
+  trx_price: 0.27,
 };
 
 export function useAdminSettings() {
