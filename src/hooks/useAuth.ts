@@ -31,7 +31,7 @@ export function useAuth() {
   const loadProfile = useCallback(async (userId: string, email?: string) => {
     const { data: profile } = await supabase
       .from('profiles')
-      .select('name, is_admin')
+      .select('name, is_admin, avatar_url')
       .eq('id', userId)
       .single();
 
@@ -41,6 +41,7 @@ export function useAuth() {
         id: userId,
         name: profile?.name || email?.split('@')[0] || 'User',
         email: email || '',
+        avatar_url: (profile as any)?.avatar_url || null,
       },
       isGuest: false,
       isAdmin: !!profile?.is_admin,
