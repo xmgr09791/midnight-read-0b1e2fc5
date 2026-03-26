@@ -26,6 +26,16 @@ export interface AdminSettings {
   usdt_price: number;
   trx_price: number;
   tds_percentage: number;
+  deposit_upi_enabled: boolean;
+  deposit_bank_enabled: boolean;
+  deposit_usdt_enabled: boolean;
+  deposit_trx_enabled: boolean;
+  withdraw_usdt_enabled: boolean;
+  withdraw_trx_enabled: boolean;
+  withdraw_inr_enabled: boolean;
+  registration_enabled: boolean;
+  trading_enabled: boolean;
+  demo_enabled: boolean;
 }
 
 const DEFAULT_SETTINGS: AdminSettings = {
@@ -52,6 +62,16 @@ const DEFAULT_SETTINGS: AdminSettings = {
   usdt_price: 93.5,
   trx_price: 0.27,
   tds_percentage: 5,
+  deposit_upi_enabled: true,
+  deposit_bank_enabled: true,
+  deposit_usdt_enabled: true,
+  deposit_trx_enabled: true,
+  withdraw_usdt_enabled: true,
+  withdraw_trx_enabled: true,
+  withdraw_inr_enabled: true,
+  registration_enabled: true,
+  trading_enabled: true,
+  demo_enabled: true,
 };
 
 export function useAdminSettings() {
@@ -90,6 +110,16 @@ export function useAdminSettings() {
         usdt_price: Number(data.usdt_price) || 93.5,
         trx_price: Number(data.trx_price) || 0.27,
         tds_percentage: Number(data.tds_percentage) ?? 5,
+        deposit_upi_enabled: data.deposit_upi_enabled ?? true,
+        deposit_bank_enabled: data.deposit_bank_enabled ?? true,
+        deposit_usdt_enabled: data.deposit_usdt_enabled ?? true,
+        deposit_trx_enabled: data.deposit_trx_enabled ?? true,
+        withdraw_usdt_enabled: data.withdraw_usdt_enabled ?? true,
+        withdraw_trx_enabled: data.withdraw_trx_enabled ?? true,
+        withdraw_inr_enabled: data.withdraw_inr_enabled ?? true,
+        registration_enabled: data.registration_enabled ?? true,
+        trading_enabled: data.trading_enabled ?? true,
+        demo_enabled: data.demo_enabled ?? true,
       });
     }
     setLoading(false);

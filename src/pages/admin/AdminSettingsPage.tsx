@@ -1,4 +1,4 @@
-import { Settings, IndianRupee, Coins, Zap, Building2, Gift, Send, Link2, Download, Bot, DollarSign, Percent } from 'lucide-react';
+import { Settings, IndianRupee, Coins, Zap, Building2, Gift, Send, Link2, Download, Bot, DollarSign, Percent, ToggleLeft, Power } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import type { AdminSettings } from '@/hooks/useAdminSettings';
 
@@ -31,6 +31,72 @@ export default function AdminSettingsPage({ settings, onUpdate }: AdminSettingsP
         <div className="flex items-center gap-3">
           <Settings size={24} className="text-trading-gold" />
           <h1 className="text-xl font-extrabold text-foreground">Platform Settings</h1>
+        </div>
+
+        {/* Master On/Off Toggles */}
+        <div className="glass-card rounded-xl p-5 space-y-4">
+          <h3 className="font-bold text-foreground flex items-center gap-2">
+            <Power size={16} className="text-primary" /> Channel & Feature Controls
+          </h3>
+          <p className="text-[10px] text-muted-foreground">Enable or disable deposit channels, withdrawal methods, and platform features.</p>
+          
+          <div className="space-y-1">
+            <p className="text-[10px] font-semibold text-muted-foreground uppercase tracking-[0.15em] mt-2">Deposit Channels</p>
+            {([
+              { key: 'deposit_upi_enabled' as const, label: 'UPI Deposit', icon: '₹' },
+              { key: 'deposit_bank_enabled' as const, label: 'Bank Transfer Deposit', icon: '🏦' },
+              { key: 'deposit_usdt_enabled' as const, label: 'USDT Deposit', icon: '₮' },
+              { key: 'deposit_trx_enabled' as const, label: 'TRX Deposit', icon: '◈' },
+            ]).map(item => (
+              <label key={item.key} className="flex items-center justify-between py-2.5 px-3 rounded-lg hover:bg-secondary/50 cursor-pointer transition-all">
+                <span className="text-sm text-foreground font-semibold flex items-center gap-2">
+                  <span className="text-base">{item.icon}</span> {item.label}
+                </span>
+                <div className={`relative w-11 h-6 rounded-full transition-all cursor-pointer ${form[item.key] ? 'bg-trading-green' : 'bg-secondary border border-border'}`}
+                  onClick={() => updateField(item.key, !form[item.key])}>
+                  <div className={`absolute top-0.5 w-5 h-5 rounded-full bg-foreground transition-all ${form[item.key] ? 'left-5' : 'left-0.5'}`} />
+                </div>
+              </label>
+            ))}
+          </div>
+
+          <div className="space-y-1 border-t border-border pt-3">
+            <p className="text-[10px] font-semibold text-muted-foreground uppercase tracking-[0.15em]">Withdrawal Methods</p>
+            {([
+              { key: 'withdraw_usdt_enabled' as const, label: 'USDT Withdrawal', icon: '₮' },
+              { key: 'withdraw_trx_enabled' as const, label: 'TRX Withdrawal', icon: '◈' },
+              { key: 'withdraw_inr_enabled' as const, label: 'INR Withdrawal (UPI/Bank)', icon: '₹' },
+            ]).map(item => (
+              <label key={item.key} className="flex items-center justify-between py-2.5 px-3 rounded-lg hover:bg-secondary/50 cursor-pointer transition-all">
+                <span className="text-sm text-foreground font-semibold flex items-center gap-2">
+                  <span className="text-base">{item.icon}</span> {item.label}
+                </span>
+                <div className={`relative w-11 h-6 rounded-full transition-all cursor-pointer ${form[item.key] ? 'bg-trading-green' : 'bg-secondary border border-border'}`}
+                  onClick={() => updateField(item.key, !form[item.key])}>
+                  <div className={`absolute top-0.5 w-5 h-5 rounded-full bg-foreground transition-all ${form[item.key] ? 'left-5' : 'left-0.5'}`} />
+                </div>
+              </label>
+            ))}
+          </div>
+
+          <div className="space-y-1 border-t border-border pt-3">
+            <p className="text-[10px] font-semibold text-muted-foreground uppercase tracking-[0.15em]">Platform Features</p>
+            {([
+              { key: 'registration_enabled' as const, label: 'User Registration', icon: '👤' },
+              { key: 'trading_enabled' as const, label: 'Live Trading', icon: '📈' },
+              { key: 'demo_enabled' as const, label: 'Demo Mode', icon: '🎮' },
+            ]).map(item => (
+              <label key={item.key} className="flex items-center justify-between py-2.5 px-3 rounded-lg hover:bg-secondary/50 cursor-pointer transition-all">
+                <span className="text-sm text-foreground font-semibold flex items-center gap-2">
+                  <span className="text-base">{item.icon}</span> {item.label}
+                </span>
+                <div className={`relative w-11 h-6 rounded-full transition-all cursor-pointer ${form[item.key] ? 'bg-trading-green' : 'bg-secondary border border-border'}`}
+                  onClick={() => updateField(item.key, !form[item.key])}>
+                  <div className={`absolute top-0.5 w-5 h-5 rounded-full bg-foreground transition-all ${form[item.key] ? 'left-5' : 'left-0.5'}`} />
+                </div>
+              </label>
+            ))}
+          </div>
         </div>
 
         {/* UPI Settings */}

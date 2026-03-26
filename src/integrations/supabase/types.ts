@@ -21,11 +21,17 @@ export type Database = {
           bank_holder_name: string
           bank_ifsc: string
           bank_name: string
+          demo_enabled: boolean
+          deposit_bank_enabled: boolean
+          deposit_trx_enabled: boolean
+          deposit_upi_enabled: boolean
+          deposit_usdt_enabled: boolean
           email_support: string
           exchange_rate: number
           gift_amount: number
           gift_enabled: boolean
           id: number
+          registration_enabled: boolean
           risk_level: string
           tds_percentage: number
           telegram_bot_token: string
@@ -33,6 +39,7 @@ export type Database = {
           telegram_chat_id: string
           telegram_group: string
           telegram_support: string
+          trading_enabled: boolean
           trx_address: string
           trx_price: number
           updated_at: string
@@ -41,6 +48,9 @@ export type Database = {
           usdt_address: string
           usdt_network: string
           usdt_price: number
+          withdraw_inr_enabled: boolean
+          withdraw_trx_enabled: boolean
+          withdraw_usdt_enabled: boolean
         }
         Insert: {
           apk_url?: string
@@ -48,11 +58,17 @@ export type Database = {
           bank_holder_name?: string
           bank_ifsc?: string
           bank_name?: string
+          demo_enabled?: boolean
+          deposit_bank_enabled?: boolean
+          deposit_trx_enabled?: boolean
+          deposit_upi_enabled?: boolean
+          deposit_usdt_enabled?: boolean
           email_support?: string
           exchange_rate?: number
           gift_amount?: number
           gift_enabled?: boolean
           id: number
+          registration_enabled?: boolean
           risk_level?: string
           tds_percentage?: number
           telegram_bot_token?: string
@@ -60,6 +76,7 @@ export type Database = {
           telegram_chat_id?: string
           telegram_group?: string
           telegram_support?: string
+          trading_enabled?: boolean
           trx_address?: string
           trx_price?: number
           updated_at?: string
@@ -68,6 +85,9 @@ export type Database = {
           usdt_address?: string
           usdt_network?: string
           usdt_price?: number
+          withdraw_inr_enabled?: boolean
+          withdraw_trx_enabled?: boolean
+          withdraw_usdt_enabled?: boolean
         }
         Update: {
           apk_url?: string
@@ -75,11 +95,17 @@ export type Database = {
           bank_holder_name?: string
           bank_ifsc?: string
           bank_name?: string
+          demo_enabled?: boolean
+          deposit_bank_enabled?: boolean
+          deposit_trx_enabled?: boolean
+          deposit_upi_enabled?: boolean
+          deposit_usdt_enabled?: boolean
           email_support?: string
           exchange_rate?: number
           gift_amount?: number
           gift_enabled?: boolean
           id?: number
+          registration_enabled?: boolean
           risk_level?: string
           tds_percentage?: number
           telegram_bot_token?: string
@@ -87,6 +113,7 @@ export type Database = {
           telegram_chat_id?: string
           telegram_group?: string
           telegram_support?: string
+          trading_enabled?: boolean
           trx_address?: string
           trx_price?: number
           updated_at?: string
@@ -95,6 +122,9 @@ export type Database = {
           usdt_address?: string
           usdt_network?: string
           usdt_price?: number
+          withdraw_inr_enabled?: boolean
+          withdraw_trx_enabled?: boolean
+          withdraw_usdt_enabled?: boolean
         }
         Relationships: []
       }
