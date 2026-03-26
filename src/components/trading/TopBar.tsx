@@ -148,36 +148,7 @@ export function TopBar({ selectedAsset, assets, onAssetChange, balance, isDemo, 
 
       {/* Coin ticker strip */}
       {liveAssets.length > 0 && (
-        <div className="h-9 md:h-10 bg-card/80 border-b border-border/50 flex items-center overflow-x-auto scrollbar-hide gap-0">
-          {liveAssets.map(asset => {
-            const isPositive = asset.change24h >= 0;
-            const isSelected = asset.symbol === selectedAsset.symbol;
-            return (
-              <button
-                key={asset.id}
-                onClick={() => handleCoinClick(asset.symbol)}
-                className={`flex items-center gap-1.5 md:gap-2 px-3 md:px-4 h-full border-r border-border/30 shrink-0 transition-all ${
-                  isSelected
-                    ? 'bg-primary/10 border-b-2 border-b-primary'
-                    : 'hover:bg-secondary/50'
-                }`}
-              >
-                <span className={`text-[10px] md:text-[11px] font-bold ${isSelected ? 'text-primary' : 'text-foreground'}`}>
-                  {asset.symbol}
-                </span>
-                <span className="text-[10px] md:text-[11px] font-mono font-semibold text-muted-foreground">
-                  ${asset.livePrice > 0 ? asset.livePrice.toLocaleString('en-US', {
-                    minimumFractionDigits: asset.livePrice < 1 ? 4 : 2,
-                    maximumFractionDigits: asset.livePrice < 1 ? 4 : 2,
-                  }) : '—'}
-                </span>
-                <span className={`text-[9px] md:text-[10px] font-mono font-bold ${isPositive ? 'text-trading-green' : 'text-trading-red'}`}>
-                  {isPositive ? '+' : ''}{asset.change24h.toFixed(2)}%
-                </span>
-              </button>
-            );
-          })}
-        </div>
+        <TickerStrip assets={liveAssets} selectedSymbol={selectedAsset.symbol} onCoinClick={handleCoinClick} />
       )}
     </div>
   );
