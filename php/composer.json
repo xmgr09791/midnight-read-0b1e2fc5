@@ -1,0 +1,11 @@
+{
+  "name": "midnight-trader/php-port",
+  "description": "PHP port of core trading logic and minimal UI",
+  "type": "project",
+  "require": {},
+  "autoload": {
+    "psr-4": {
+      "App\\": "src/App/"
+    }
+  }
+}

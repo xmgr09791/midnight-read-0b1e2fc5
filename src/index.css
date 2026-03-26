@@ -1,0 +1,224 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+
+@layer base {
+  :root {
+    --background: 222 67% 3%;
+    --foreground: 210 40% 92%;
+
+    --card: 222 42% 8%;
+    --card-foreground: 210 40% 92%;
+
+    --popover: 222 45% 7%;
+    --popover-foreground: 210 40% 92%;
+
+    --primary: 153 100% 50%;
+    --primary-foreground: 222 67% 3%;
+
+    --secondary: 222 35% 13%;
+    --secondary-foreground: 210 40% 85%;
+
+    --muted: 222 28% 16%;
+    --muted-foreground: 215 20% 50%;
+
+    --accent: 153 100% 50%;
+    --accent-foreground: 222 67% 3%;
+
+    --destructive: 345 100% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 222 25% 14%;
+    --input: 222 30% 12%;
+    --ring: 153 100% 50%;
+
+    --radius: 0.75rem;
+
+    /* Trading tokens - neon palette */
+    --trading-green: 153 100% 50%;
+    --trading-green-glow: 153 100% 55%;
+    --trading-green-muted: 153 60% 30%;
+    --trading-red: 345 100% 60%;
+    --trading-red-glow: 345 100% 65%;
+    --trading-red-muted: 345 60% 30%;
+    --trading-gold: 45 100% 55%;
+    --trading-gold-glow: 45 100% 65%;
+    --trading-sidebar: 222 42% 5%;
+    --trading-chart-bg: 222 60% 4%;
+    --trading-panel: 222 42% 7%;
+    --trading-profit: 153 100% 55%;
+    --trading-loss: 345 100% 60%;
+    --trading-line: 210 60% 50%;
+    --trading-cyan: 185 100% 50%;
+
+    --sidebar-background: 222 42% 5%;
+    --sidebar-foreground: 210 40% 80%;
+    --sidebar-primary: 153 100% 50%;
+    --sidebar-primary-foreground: 222 67% 3%;
+    --sidebar-accent: 222 35% 12%;
+    --sidebar-accent-foreground: 210 40% 92%;
+    --sidebar-border: 222 25% 12%;
+    --sidebar-ring: 153 100% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', system-ui, sans-serif;
+    overflow: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 4px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: hsl(222 25% 20%);
+    border-radius: 4px;
+  }
+
+  /* Hide scrollbar for coin ticker */
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Hide TradingView watermark from lightweight-charts */
+.trading-chart-container a[href*="tradingview"] {
+  display: none !important;
+  pointer-events: none !important;
+}
+.trading-chart-container [class*="apply-common-tooltip"] {
+  display: none !important;
+}
+
+/* TradingView widget styling */
+.trading-chart-container iframe {
+  border: none !important;
+  border-radius: 0 !important;
+}
+
+/* Hide TradingView branding inside widget */
+.trading-chart-container div[class*="tv-"] {
+  border: none !important;
+}
+
+@layer utilities {
+  .font-mono {
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  .glow-green {
+    box-shadow: 0 0 20px hsl(var(--trading-green-glow) / 0.5),
+                0 0 50px hsl(var(--trading-green-glow) / 0.2),
+                inset 0 1px 0 hsl(var(--trading-green-glow) / 0.4);
+  }
+
+  .glow-red {
+    box-shadow: 0 0 20px hsl(var(--trading-red-glow) / 0.5),
+                0 0 50px hsl(var(--trading-red-glow) / 0.2),
+                inset 0 1px 0 hsl(var(--trading-red-glow) / 0.4);
+  }
+
+  .glow-gold {
+    box-shadow: 0 0 15px hsl(var(--trading-gold-glow) / 0.4),
+                0 0 40px hsl(var(--trading-gold-glow) / 0.15);
+  }
+
+  .glow-dot {
+    box-shadow: 0 0 8px hsl(var(--trading-green-glow) / 0.9),
+                0 0 20px hsl(var(--trading-green-glow) / 0.5);
+  }
+
+  .glow-dot-red {
+    box-shadow: 0 0 8px hsl(var(--trading-red-glow) / 0.9),
+                0 0 20px hsl(var(--trading-red-glow) / 0.5);
+  }
+
+  .trading-panel-bg {
+    background: linear-gradient(180deg, hsl(222 42% 9%) 0%, hsl(222 50% 5%) 100%);
+  }
+
+  .neon-text-green {
+    text-shadow: 0 0 10px hsl(var(--trading-profit) / 0.9),
+                 0 0 30px hsl(var(--trading-profit) / 0.5),
+                 0 0 60px hsl(var(--trading-profit) / 0.2);
+  }
+
+  .neon-text-red {
+    text-shadow: 0 0 10px hsl(var(--trading-loss) / 0.9),
+                 0 0 30px hsl(var(--trading-loss) / 0.5);
+  }
+
+  .neon-text-gold {
+    text-shadow: 0 0 10px hsl(var(--trading-gold-glow) / 0.7),
+                 0 0 25px hsl(var(--trading-gold-glow) / 0.3);
+  }
+
+  .glass-card {
+    background: linear-gradient(135deg, hsl(222 42% 10% / 0.8), hsl(222 42% 6% / 0.9));
+    backdrop-filter: blur(20px);
+    border: 1px solid hsl(222 25% 18% / 0.5);
+  }
+
+  .neon-border-green {
+    border: 1px solid hsl(var(--trading-green) / 0.3);
+    box-shadow: inset 0 0 20px hsl(var(--trading-green) / 0.05);
+  }
+
+  .neon-border-red {
+    border: 1px solid hsl(var(--trading-red) / 0.3);
+    box-shadow: inset 0 0 20px hsl(var(--trading-red) / 0.05);
+  }
+
+  .gradient-green-btn {
+    background: linear-gradient(135deg, hsl(153 100% 45%) 0%, hsl(153 80% 35%) 100%);
+  }
+
+  .gradient-red-btn {
+    background: linear-gradient(135deg, hsl(345 100% 55%) 0%, hsl(345 80% 40%) 100%);
+  }
+}
+
+@keyframes scale-in {
+  0% { transform: scale(0.9); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.animate-scale-in {
+  animation: scale-in 0.25s ease-out;
+}
+
+@keyframes arrow-float-up {
+  0%, 100% { transform: translateY(0); opacity: 0.7; }
+  50% { transform: translateY(-6px); opacity: 1; }
+}
+
+@keyframes arrow-float-down {
+  0%, 100% { transform: translateY(0); opacity: 0.7; }
+  50% { transform: translateY(6px); opacity: 1; }
+}
+
+.animate-arrow-up {
+  animation: arrow-float-up 1.5s ease-in-out infinite;
+}
+
+.animate-arrow-down {
+  animation: arrow-float-down 1.5s ease-in-out infinite;
+}
