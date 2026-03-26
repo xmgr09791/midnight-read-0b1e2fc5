@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { ArrowLeft, Wallet, AlertCircle } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { supabase } from '@/integrations/supabase/client';
@@ -27,9 +27,20 @@ export default function WithdrawalPage({ balance, isDemo, requireAuth, userId, u
   const [walletAddress, setWalletAddress] = useState('');
   const [submitted, setSubmitted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
+  const [tdsPercent, setTdsPercent] = useState(5);
+
+  useEffect(() => {
+    const fetchTds = async () => {
+      const { data } = await (supabase as any).from('admin_settings').select('tds_percentage').eq('id', 1).single();
+      if (data) setTdsPercent(Number(data.tds_percentage) || 5);
+    };
+    fetchTds();
+  }, []);
 
   const selectedMethod = METHODS.find(m => m.id === method)!;
   const numAmount = parseFloat(amount) || 0;
+  const tdsAmount = numAmount * (tdsPercent / 100);
+  const netAmount = numAmount - tdsAmount;
   const isValid = numAmount >= selectedMethod.min && numAmount <= balance && walletAddress.trim().length > 5;
 
   const handleSubmit = async () => {
