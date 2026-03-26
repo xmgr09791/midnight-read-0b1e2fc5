@@ -628,6 +628,10 @@ export default function AdminDashboard({ forcedDirection, onForceDirection, mark
               onRiskChange={onRiskChange}
               exchangeRate={exchangeRate}
               onExchangeRateChange={onExchangeRateChange}
+              usdtPrice={93.5}
+              onUsdtPriceChange={() => {}}
+              trxPrice={0.27}
+              onTrxPriceChange={() => {}}
             />
           </div>
         )}
