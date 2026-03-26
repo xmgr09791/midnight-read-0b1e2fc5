@@ -27,6 +27,7 @@ export type Database = {
           gift_enabled: boolean
           id: number
           risk_level: string
+          tds_percentage: number
           telegram_bot_token: string
           telegram_channel: string
           telegram_chat_id: string
@@ -53,6 +54,7 @@ export type Database = {
           gift_enabled?: boolean
           id: number
           risk_level?: string
+          tds_percentage?: number
           telegram_bot_token?: string
           telegram_channel?: string
           telegram_chat_id?: string
@@ -79,6 +81,7 @@ export type Database = {
           gift_enabled?: boolean
           id?: number
           risk_level?: string
+          tds_percentage?: number
           telegram_bot_token?: string
           telegram_channel?: string
           telegram_chat_id?: string
