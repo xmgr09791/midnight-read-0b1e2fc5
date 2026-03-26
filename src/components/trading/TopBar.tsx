@@ -1,0 +1,183 @@
+import { ChevronDown, Wallet, ArrowLeftRight, Plus, LogIn, LogOut, User, Users } from 'lucide-react';
+import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import type { AssetWithPrice } from '@/hooks/useAssetManager';
+
+interface Asset {
+  symbol: string;
+  name: string;
+  payout: number;
+}
+
+interface TopBarProps {
+  selectedAsset: Asset;
+  assets: Asset[];
+  onAssetChange: (asset: Asset) => void;
+  balance: number;
+  isDemo: boolean;
+  onToggleDemo: () => void;
+  isLoggedIn?: boolean;
+  userName?: string;
+  onLoginClick?: () => void;
+  onLogout?: () => void;
+  liveAssets?: AssetWithPrice[];
+  onlineUsers?: number;
+}
+
+export function TopBar({ selectedAsset, assets, onAssetChange, balance, isDemo, onToggleDemo, isLoggedIn, userName, onLoginClick, onLogout, liveAssets = [], onlineUsers = 0 }: TopBarProps) {
+  const [showAssets, setShowAssets] = useState(false);
+  const navigate = useNavigate();
+
+  const handleCoinClick = (symbol: string) => {
+    const asset = assets.find(a => a.symbol === symbol);
+    if (asset) onAssetChange(asset);
+  };
+
+  return (
+    <div className="flex flex-col">
+      {/* Main header */}
+      <header className="h-12 md:h-14 bg-card border-b border-border flex items-center px-2 md:px-4 gap-1.5 md:gap-3 relative z-20">
+        {/* Asset Selector */}
+        <div className="relative">
+          <button
+            onClick={() => setShowAssets(!showAssets)}
+            className="flex items-center gap-1 md:gap-2 px-2 md:px-3 py-1.5 md:py-2 rounded-lg bg-secondary hover:bg-secondary/80 transition-all"
+          >
+            <span className="font-bold text-xs md:text-sm text-foreground truncate max-w-[70px] md:max-w-none">{selectedAsset.symbol}</span>
+            <span className="text-[9px] md:text-[10px] font-mono font-bold text-trading-green bg-trading-green/10 px-1 md:px-1.5 py-0.5 rounded">
+              {selectedAsset.payout}%
+            </span>
+            <ChevronDown size={12} className="text-muted-foreground hidden md:block" />
+          </button>
+
+          {showAssets && (
+            <>
+              <div className="fixed inset-0 z-30" onClick={() => setShowAssets(false)} />
+              <div className="absolute top-full left-0 mt-1 w-56 md:w-60 bg-popover border border-border rounded-xl shadow-2xl z-40 py-1 overflow-hidden max-h-[60vh] overflow-y-auto">
+                {assets.map(asset => (
+                  <button
+                    key={asset.symbol}
+                    onClick={() => { onAssetChange(asset); setShowAssets(false); }}
+                    className={`w-full flex items-center justify-between px-3 md:px-4 py-2.5 md:py-3 hover:bg-secondary/50 transition-colors ${
+                      asset.symbol === selectedAsset.symbol ? 'bg-secondary' : ''
+                    }`}
+                  >
+                    <div className="text-left">
+                      <div className="text-xs md:text-sm font-semibold text-foreground">{asset.symbol}</div>
+                      <div className="text-[10px] md:text-[11px] text-muted-foreground">{asset.name}</div>
+                    </div>
+                    <span className="text-[10px] md:text-xs font-mono font-bold text-trading-green">{asset.payout}%</span>
+                  </button>
+                ))}
+              </div>
+            </>
+          )}
+        </div>
+
+        {/* Online users */}
+        {onlineUsers > 0 && (
+          <div className="hidden sm:flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-secondary">
+            <div className="w-2 h-2 rounded-full bg-trading-green animate-pulse" />
+            <Users size={12} className="text-trading-green" />
+            <span className="text-[10px] md:text-xs font-bold text-trading-green font-mono">
+              {onlineUsers.toLocaleString()}
+            </span>
+            <span className="text-[9px] text-muted-foreground hidden md:inline">online</span>
+          </div>
+        )}
+
+        <div className="flex-1" />
+
+        {/* Account Toggle */}
+        <button
+          onClick={onToggleDemo}
+          className="flex items-center gap-1 md:gap-2 px-2 md:px-3 py-1.5 md:py-2 rounded-lg bg-secondary hover:bg-secondary/80 transition-all"
+        >
+          <div className={`w-1.5 h-1.5 md:w-2 md:h-2 rounded-full ${isDemo ? 'bg-accent' : 'bg-trading-green glow-dot'}`} />
+          <span className={`text-[10px] md:text-xs font-bold ${isDemo ? 'text-accent' : 'text-trading-green'}`}>
+            {isDemo ? 'DEMO' : 'LIVE'}
+          </span>
+        </button>
+
+        {/* Balance */}
+        <div className="flex items-center gap-1 md:gap-2 px-2 md:px-3 py-1.5 md:py-2 rounded-lg bg-secondary">
+          <Wallet size={12} className="text-primary md:w-[14px] md:h-[14px]" />
+          <span className="font-mono font-bold text-[11px] md:text-sm text-foreground">
+            ${balance.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+          </span>
+        </div>
+
+        {/* Deposit & Withdrawal */}
+        <button
+          onClick={() => navigate('/deposit')}
+          className="px-2.5 md:px-4 py-1.5 md:py-2 rounded-lg bg-primary text-primary-foreground font-bold text-[10px] md:text-sm glow-green hover:brightness-110 transition-all flex items-center gap-1"
+        >
+          <Plus size={12} strokeWidth={3} />
+          <span className="hidden sm:inline">Deposit</span>
+        </button>
+        <button
+          onClick={() => navigate('/withdrawal')}
+          className="px-2.5 md:px-4 py-1.5 md:py-2 rounded-lg bg-trading-red text-white font-bold text-[10px] md:text-sm hover:brightness-110 transition-all flex items-center gap-1"
+        >
+          <span className="hidden sm:inline">Withdrawal</span>
+          <span className="sm:hidden text-[10px]">W</span>
+        </button>
+
+        {/* Auth */}
+        {isLoggedIn ? (
+          <div className="hidden md:flex items-center gap-2">
+            <div className="flex items-center gap-1.5 px-2 py-1.5 rounded-lg bg-secondary">
+              <User size={12} className="text-primary" />
+              <span className="text-[10px] font-bold text-foreground">{userName}</span>
+            </div>
+            <button onClick={onLogout} className="p-2 rounded-lg text-muted-foreground hover:text-foreground hover:bg-secondary transition-all">
+              <LogOut size={14} />
+            </button>
+          </div>
+        ) : (
+          <button
+            onClick={onLoginClick}
+            className="hidden md:flex items-center gap-1.5 px-3 py-2 rounded-lg bg-secondary text-foreground text-xs font-bold hover:bg-secondary/80 transition-all"
+          >
+            <LogIn size={13} />
+            Login
+          </button>
+        )}
+      </header>
+
+      {/* Coin ticker strip */}
+      {liveAssets.length > 0 && (
+        <div className="h-9 md:h-10 bg-card/80 border-b border-border/50 flex items-center overflow-x-auto scrollbar-hide gap-0">
+          {liveAssets.map(asset => {
+            const isPositive = asset.change24h >= 0;
+            const isSelected = asset.symbol === selectedAsset.symbol;
+            return (
+              <button
+                key={asset.id}
+                onClick={() => handleCoinClick(asset.symbol)}
+                className={`flex items-center gap-1.5 md:gap-2 px-3 md:px-4 h-full border-r border-border/30 shrink-0 transition-all ${
+                  isSelected
+                    ? 'bg-primary/10 border-b-2 border-b-primary'
+                    : 'hover:bg-secondary/50'
+                }`}
+              >
+                <span className={`text-[10px] md:text-[11px] font-bold ${isSelected ? 'text-primary' : 'text-foreground'}`}>
+                  {asset.symbol}
+                </span>
+                <span className="text-[10px] md:text-[11px] font-mono font-semibold text-muted-foreground">
+                  ${asset.livePrice > 0 ? asset.livePrice.toLocaleString('en-US', {
+                    minimumFractionDigits: asset.livePrice < 1 ? 4 : 2,
+                    maximumFractionDigits: asset.livePrice < 1 ? 4 : 2,
+                  }) : '—'}
+                </span>
+                <span className={`text-[9px] md:text-[10px] font-mono font-bold ${isPositive ? 'text-trading-green' : 'text-trading-red'}`}>
+                  {isPositive ? '+' : ''}{asset.change24h.toFixed(2)}%
+                </span>
+              </button>
+            );
+          })}
+        </div>
+      )}
+    </div>
+  );
+}
