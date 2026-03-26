@@ -24,6 +24,70 @@ interface TopBarProps {
   liveAssets?: AssetWithPrice[];
   onlineUsers?: number;
 }
+function TickerStrip({ assets, selectedSymbol, onCoinClick }: { assets: AssetWithPrice[]; selectedSymbol: string; onCoinClick: (s: string) => void }) {
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const isPaused = useRef(false);
+
+  useEffect(() => {
+    const el = scrollRef.current;
+    if (!el) return;
+    let raf: number;
+    const speed = 0.5;
+    const tick = () => {
+      if (!isPaused.current && el) {
+        el.scrollLeft += speed;
+        // Reset to start for seamless loop
+        if (el.scrollLeft >= el.scrollWidth / 2) {
+          el.scrollLeft = 0;
+        }
+      }
+      raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, []);
+
+  const renderItem = (asset: AssetWithPrice, idx: number) => {
+    const isPositive = asset.change24h >= 0;
+    const isSelected = asset.symbol === selectedSymbol;
+    return (
+      <button
+        key={`${asset.id}-${idx}`}
+        onClick={() => onCoinClick(asset.symbol)}
+        className={`flex items-center gap-1.5 md:gap-2 px-3 md:px-4 h-full border-r border-border/30 shrink-0 transition-all ${
+          isSelected ? 'bg-primary/10 border-b-2 border-b-primary' : 'hover:bg-secondary/50'
+        }`}
+      >
+        <span className={`text-[10px] md:text-[11px] font-bold ${isSelected ? 'text-primary' : 'text-foreground'}`}>
+          {asset.symbol}
+        </span>
+        <span className="text-[10px] md:text-[11px] font-mono font-semibold text-muted-foreground">
+          ${asset.livePrice > 0 ? asset.livePrice.toLocaleString('en-US', {
+            minimumFractionDigits: asset.livePrice < 1 ? 4 : 2,
+            maximumFractionDigits: asset.livePrice < 1 ? 4 : 2,
+          }) : '—'}
+        </span>
+        <span className={`text-[9px] md:text-[10px] font-mono font-bold ${isPositive ? 'text-trading-green' : 'text-trading-red'}`}>
+          {isPositive ? '+' : ''}{asset.change24h.toFixed(2)}%
+        </span>
+      </button>
+    );
+  };
+
+  return (
+    <div
+      ref={scrollRef}
+      onMouseEnter={() => { isPaused.current = true; }}
+      onMouseLeave={() => { isPaused.current = false; }}
+      onTouchStart={() => { isPaused.current = true; }}
+      onTouchEnd={() => { isPaused.current = false; }}
+      className="h-9 md:h-10 bg-card/80 border-b border-border/50 flex items-center overflow-x-auto scrollbar-hide gap-0"
+    >
+      {assets.map((a, i) => renderItem(a, i))}
+      {assets.map((a, i) => renderItem(a, i + assets.length))}
+    </div>
+  );
+}
 
 export function TopBar({ selectedAsset, assets, onAssetChange, balance, isDemo, onToggleDemo, isLoggedIn, userName, onLoginClick, onLogout, liveAssets = [], onlineUsers = 0 }: TopBarProps) {
   const [showAssets, setShowAssets] = useState(false);
