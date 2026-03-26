@@ -100,6 +100,18 @@ export function AuthModal({ isOpen, onClose, onLogin, onRegister }: AuthModalPro
 
           {mode === 'register' && (
             <label className="flex items-start gap-2.5 cursor-pointer py-1">
+              <button type="button" onClick={() => setAgeConfirmed(!ageConfirmed)} className="mt-0.5 shrink-0">
+                {ageConfirmed ? (
+                  <CheckSquare size={18} className="text-primary" />
+                ) : (
+                  <Square size={18} className="text-muted-foreground" />
+                )}
+              </button>
+              <span className="text-[11px] text-muted-foreground leading-relaxed">
+                I confirm that I am <strong className="text-foreground">18 years or older</strong>
+              </span>
+            </label>
+            <label className="flex items-start gap-2.5 cursor-pointer py-1">
               <button type="button" onClick={() => setAgreed(!agreed)} className="mt-0.5 shrink-0">
                 {agreed ? (
                   <CheckSquare size={18} className="text-primary" />
