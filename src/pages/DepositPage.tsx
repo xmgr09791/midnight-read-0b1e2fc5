@@ -68,13 +68,24 @@ export default function DepositPage({ requireAuth, onDeposit, userId, userName, 
     setTimeout(() => { setSubmitted(false); setAmount(''); setTxnId(''); }, 3000);
   };
 
-  const inrToCredits = amount ? (parseFloat(amount) / inrRate).toFixed(2) : '0.00';
+  const usdtPriceInr = settings.usdt_price || 93.5;
+  const trxPriceInr = settings.trx_price || 0.27;
+
+  // INR → USD credits: INR / USDT price (since 1 USDT ≈ 1 USD)
+  const inrToCredits = amount ? (parseFloat(amount) / usdtPriceInr).toFixed(2) : '0.00';
+  
   const cryptoToCredits = (amt: string, crypto: string) => {
     const val = parseFloat(amt);
     if (!val) return '0.00';
-    if (crypto === 'usdt') return val.toFixed(2);
-    if (crypto === 'trx') return (val * rates.TRX).toFixed(2);
+    if (crypto === 'usdt') return val.toFixed(2); // 1 USDT = 1 USD
+    if (crypto === 'trx') return ((val * trxPriceInr) / usdtPriceInr).toFixed(2); // TRX → INR → USD
     return '0.00';
+  };
+
+  // For withdrawal: USD → crypto amount
+  const usdToCrypto = (usdAmt: number, crypto: string) => {
+    if (crypto === 'usdt') return usdAmt.toFixed(2) + ' USDT';
+    return (usdAmt / (trxPriceInr / usdtPriceInr)).toFixed(2) + ' TRX';
   };
 
   const depositMethods = [
