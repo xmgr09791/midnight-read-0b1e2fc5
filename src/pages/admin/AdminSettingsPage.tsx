@@ -1,4 +1,4 @@
-import { Settings, IndianRupee, Coins, Zap, Building2, Gift, Send, Link2, Download, Bot, DollarSign } from 'lucide-react';
+import { Settings, IndianRupee, Coins, Zap, Building2, Gift, Send, Link2, Download, Bot, DollarSign, Percent } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import type { AdminSettings } from '@/hooks/useAdminSettings';
 
@@ -122,6 +122,22 @@ export default function AdminSettingsPage({ settings, onUpdate }: AdminSettingsP
               <input type="text" value={form.bank_holder_name} onChange={e => updateField('bank_holder_name', e.target.value)}
                 className="w-full h-10 bg-secondary border border-border rounded-lg px-3 text-sm text-foreground focus:outline-none focus:ring-1 focus:ring-primary/50" />
             </div>
+          </div>
+        </div>
+
+        {/* TDS on Withdrawal */}
+        <div className="glass-card rounded-xl p-5 space-y-4">
+          <h3 className="font-bold text-foreground flex items-center gap-2">
+            <Percent size={16} className="text-trading-red" /> TDS on Withdrawals
+          </h3>
+          <p className="text-[10px] text-muted-foreground">Tax Deducted at Source — automatically deducted from every withdrawal.</p>
+          <div className="flex items-center gap-3">
+            <input type="number" step="0.1" value={form.tds_percentage} onChange={e => updateField('tds_percentage', parseFloat(e.target.value) || 0)}
+              className="w-24 h-10 bg-secondary border border-border rounded-lg px-3 text-sm text-foreground font-mono font-bold focus:outline-none focus:ring-1 focus:ring-primary/50" />
+            <span className="text-sm font-bold text-foreground">%</span>
+          </div>
+          <div className="text-[10px] text-muted-foreground">
+            Example: $100 withdrawal → TDS ${((form.tds_percentage / 100) * 100).toFixed(2)} → User receives ${(100 - (form.tds_percentage / 100) * 100).toFixed(2)}
           </div>
         </div>
 

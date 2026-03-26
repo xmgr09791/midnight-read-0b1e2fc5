@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { ArrowLeft, Wallet, AlertCircle } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { supabase } from '@/integrations/supabase/client';
@@ -27,9 +27,20 @@ export default function WithdrawalPage({ balance, isDemo, requireAuth, userId, u
   const [walletAddress, setWalletAddress] = useState('');
   const [submitted, setSubmitted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
+  const [tdsPercent, setTdsPercent] = useState(5);
+
+  useEffect(() => {
+    const fetchTds = async () => {
+      const { data } = await (supabase as any).from('admin_settings').select('tds_percentage').eq('id', 1).single();
+      if (data) setTdsPercent(Number(data.tds_percentage) || 5);
+    };
+    fetchTds();
+  }, []);
 
   const selectedMethod = METHODS.find(m => m.id === method)!;
   const numAmount = parseFloat(amount) || 0;
+  const tdsAmount = numAmount * (tdsPercent / 100);
+  const netAmount = numAmount - tdsAmount;
   const isValid = numAmount >= selectedMethod.min && numAmount <= balance && walletAddress.trim().length > 5;
 
   const handleSubmit = async () => {
@@ -61,7 +72,7 @@ export default function WithdrawalPage({ balance, isDemo, requireAuth, userId, u
       'withdrawal',
       userEmail,
       userName,
-      `Amount: $${numAmount.toFixed(2)} | Method: ${method} | Address: ${walletAddress}`
+      `Amount: $${numAmount.toFixed(2)} | TDS (${tdsPercent}%): $${tdsAmount.toFixed(2)} | Net: $${netAmount.toFixed(2)} | Method: ${method} | Address: ${walletAddress}`
     );
 
     toast({ title: 'Withdrawal Requested', description: 'Your request is pending admin approval.' });
@@ -145,6 +156,24 @@ export default function WithdrawalPage({ balance, isDemo, requireAuth, userId, u
             placeholder={method === 'INR' ? 'yourname@upi' : 'Enter wallet address'}
             className="w-full h-12 bg-secondary border border-border rounded-xl text-foreground font-mono text-sm px-4 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary/30 transition-all" />
         </div>
+
+        {/* TDS Breakdown */}
+        {numAmount > 0 && (
+          <div className="glass-card rounded-xl p-4 space-y-2 animate-fade-in">
+            <div className="flex items-center justify-between text-sm">
+              <span className="text-muted-foreground">Withdrawal Amount</span>
+              <span className="font-mono font-bold text-foreground">${numAmount.toFixed(2)}</span>
+            </div>
+            <div className="flex items-center justify-between text-sm">
+              <span className="text-trading-red font-semibold">TDS ({tdsPercent}%)</span>
+              <span className="font-mono font-bold text-trading-red">- ${tdsAmount.toFixed(2)}</span>
+            </div>
+            <div className="border-t border-border pt-2 flex items-center justify-between text-sm">
+              <span className="text-muted-foreground font-semibold">You Receive</span>
+              <span className="font-mono font-bold text-trading-green text-base">${netAmount.toFixed(2)}</span>
+            </div>
+          </div>
+        )}
 
         <button onClick={handleSubmit} disabled={!isValid || isDemo || submitting}
           className="w-full py-4 rounded-xl bg-primary text-primary-foreground font-bold text-sm glow-green hover:brightness-110 transition-all disabled:opacity-40 disabled:cursor-not-allowed disabled:shadow-none">

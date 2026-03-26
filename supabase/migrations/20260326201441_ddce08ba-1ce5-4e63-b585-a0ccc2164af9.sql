@@ -1,0 +1,1 @@
+ALTER TABLE public.admin_settings ADD COLUMN IF NOT EXISTS tds_percentage numeric NOT NULL DEFAULT 5;

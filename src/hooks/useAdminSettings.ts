@@ -25,6 +25,7 @@ export interface AdminSettings {
   risk_level: string;
   usdt_price: number;
   trx_price: number;
+  tds_percentage: number;
 }
 
 const DEFAULT_SETTINGS: AdminSettings = {
@@ -50,6 +51,7 @@ const DEFAULT_SETTINGS: AdminSettings = {
   risk_level: 'medium',
   usdt_price: 93.5,
   trx_price: 0.27,
+  tds_percentage: 5,
 };
 
 export function useAdminSettings() {
@@ -87,6 +89,7 @@ export function useAdminSettings() {
         risk_level: data.risk_level || 'medium',
         usdt_price: Number(data.usdt_price) || 93.5,
         trx_price: Number(data.trx_price) || 0.27,
+        tds_percentage: Number(data.tds_percentage) ?? 5,
       });
     }
     setLoading(false);
