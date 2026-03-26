@@ -62,6 +62,16 @@ const DEFAULT_SETTINGS: AdminSettings = {
   usdt_price: 93.5,
   trx_price: 0.27,
   tds_percentage: 5,
+  deposit_upi_enabled: true,
+  deposit_bank_enabled: true,
+  deposit_usdt_enabled: true,
+  deposit_trx_enabled: true,
+  withdraw_usdt_enabled: true,
+  withdraw_trx_enabled: true,
+  withdraw_inr_enabled: true,
+  registration_enabled: true,
+  trading_enabled: true,
+  demo_enabled: true,
 };
 
 export function useAdminSettings() {
