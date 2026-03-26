@@ -85,6 +85,8 @@ export function useAdminSettings() {
         telegram_chat_id: data.telegram_chat_id || '',
         exchange_rate: Number(data.exchange_rate) || 92,
         risk_level: data.risk_level || 'medium',
+        usdt_price: Number(data.usdt_price) || 93.5,
+        trx_price: Number(data.trx_price) || 0.27,
       });
     }
     setLoading(false);
