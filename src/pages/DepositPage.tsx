@@ -34,12 +34,14 @@ export default function DepositPage({ requireAuth, onDeposit, userId, userName, 
     bank_account_number: '',
     bank_ifsc: '',
     bank_holder_name: '',
+    usdt_price: 93.5,
+    trx_price: 0.27,
   });
 
   useEffect(() => {
     const fetchSettings = async () => {
-      const { data } = await (supabase as any).from('admin_settings').select('upi_id, upi_qr_url, usdt_address, usdt_network, trx_address, bank_name, bank_account_number, bank_ifsc, bank_holder_name').eq('id', 1).single();
-      if (data) setSettings(data);
+      const { data } = await (supabase as any).from('admin_settings').select('upi_id, upi_qr_url, usdt_address, usdt_network, trx_address, bank_name, bank_account_number, bank_ifsc, bank_holder_name, usdt_price, trx_price').eq('id', 1).single();
+      if (data) setSettings(prev => ({ ...prev, ...data }));
     };
     fetchSettings();
   }, []);
