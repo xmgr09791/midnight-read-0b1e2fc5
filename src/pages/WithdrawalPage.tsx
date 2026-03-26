@@ -157,6 +157,24 @@ export default function WithdrawalPage({ balance, isDemo, requireAuth, userId, u
             className="w-full h-12 bg-secondary border border-border rounded-xl text-foreground font-mono text-sm px-4 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary/30 transition-all" />
         </div>
 
+        {/* TDS Breakdown */}
+        {numAmount > 0 && (
+          <div className="glass-card rounded-xl p-4 space-y-2 animate-fade-in">
+            <div className="flex items-center justify-between text-sm">
+              <span className="text-muted-foreground">Withdrawal Amount</span>
+              <span className="font-mono font-bold text-foreground">${numAmount.toFixed(2)}</span>
+            </div>
+            <div className="flex items-center justify-between text-sm">
+              <span className="text-trading-red font-semibold">TDS ({tdsPercent}%)</span>
+              <span className="font-mono font-bold text-trading-red">- ${tdsAmount.toFixed(2)}</span>
+            </div>
+            <div className="border-t border-border pt-2 flex items-center justify-between text-sm">
+              <span className="text-muted-foreground font-semibold">You Receive</span>
+              <span className="font-mono font-bold text-trading-green text-base">${netAmount.toFixed(2)}</span>
+            </div>
+          </div>
+        )}
+
         <button onClick={handleSubmit} disabled={!isValid || isDemo || submitting}
           className="w-full py-4 rounded-xl bg-primary text-primary-foreground font-bold text-sm glow-green hover:brightness-110 transition-all disabled:opacity-40 disabled:cursor-not-allowed disabled:shadow-none">
           {submitting ? 'Submitting...' : 'Request Withdrawal'}
