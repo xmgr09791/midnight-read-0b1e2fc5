@@ -52,6 +52,26 @@ export default function AdminSettingsPage({ settings, onUpdate }: AdminSettingsP
           </div>
         </div>
 
+        {/* Crypto Pricing */}
+        <div className="glass-card rounded-xl p-5 space-y-4">
+          <h3 className="font-bold text-foreground flex items-center gap-2">
+            <DollarSign size={16} className="text-trading-gold" /> Crypto Pricing (INR)
+          </h3>
+          <p className="text-[10px] text-muted-foreground">Set USDT and TRX prices in INR for deposit/withdrawal conversions.</p>
+          <div className="grid grid-cols-2 gap-3">
+            <div>
+              <label className="text-[10px] font-semibold text-muted-foreground uppercase tracking-[0.15em] mb-1.5 block">USDT Price (₹)</label>
+              <input type="number" step="0.01" value={form.usdt_price} onChange={e => updateField('usdt_price', parseFloat(e.target.value) || 0)}
+                className="w-full h-10 bg-secondary border border-border rounded-lg px-3 text-sm text-foreground font-mono focus:outline-none focus:ring-1 focus:ring-primary/50" />
+            </div>
+            <div>
+              <label className="text-[10px] font-semibold text-muted-foreground uppercase tracking-[0.15em] mb-1.5 block">TRX Price (₹)</label>
+              <input type="number" step="0.0001" value={form.trx_price} onChange={e => updateField('trx_price', parseFloat(e.target.value) || 0)}
+                className="w-full h-10 bg-secondary border border-border rounded-lg px-3 text-sm text-foreground font-mono focus:outline-none focus:ring-1 focus:ring-primary/50" />
+            </div>
+          </div>
+        </div>
+
         {/* Crypto Wallets */}
         <div className="glass-card rounded-xl p-5 space-y-4">
           <h3 className="font-bold text-foreground flex items-center gap-2">
