@@ -7,6 +7,7 @@ import { useAssetManager } from '@/hooks/useAssetManager';
 import { useAuth } from '@/hooks/useAuth';
 import { useFinancialState } from '@/hooks/useFinancialState';
 import { useLiveActivity } from '@/hooks/useLiveActivity';
+import { useAdminSettings } from '@/hooks/useAdminSettings';
 import { supabase } from '@/integrations/supabase/client';
 import { TradingSidebar } from '@/components/trading/TradingSidebar';
 import { TopBar } from '@/components/trading/TopBar';
@@ -18,33 +19,32 @@ import { AdminPanel } from '@/components/trading/AdminPanel';
 import { MobileNav } from '@/components/trading/MobileNav';
 import { AuthModal } from '@/components/trading/AuthModal';
 import { GuestBanner } from '@/components/trading/GuestBanner';
+import AdminLayout from '@/components/trading/AdminLayout';
 import LeaderboardPage from '@/pages/LeaderboardPage';
 import HistoryPage from '@/pages/HistoryPage';
 import DepositPage from '@/pages/DepositPage';
 import ReferralPage from '@/pages/ReferralPage';
-import AdminDashboard from '@/pages/AdminDashboard';
 import TransactionHistory from '@/pages/TransactionHistory';
 import WithdrawalPage from '@/pages/WithdrawalPage';
 import ProfilePage from '@/pages/ProfilePage';
 import SupportPage from '@/pages/SupportPage';
 import JoinUsPage from '@/pages/JoinUsPage';
+import AdminOverviewPage from '@/pages/admin/AdminOverviewPage';
+import AdminDepositsPage from '@/pages/admin/AdminDepositsPage';
+import AdminWithdrawalsPage from '@/pages/admin/AdminWithdrawalsPage';
+import AdminUsersPage from '@/pages/admin/AdminUsersPage';
+import AdminAssetsPage from '@/pages/admin/AdminAssetsPage';
+import AdminMarketPage from '@/pages/admin/AdminMarketPage';
+import AdminRiskPage from '@/pages/admin/AdminRiskPage';
+import AdminSettingsPage from '@/pages/admin/AdminSettingsPage';
 
 const Index = () => {
   const [adminOpen, setAdminOpen] = useState(false);
-  const [riskLevel, setRiskLevel] = useState<'low' | 'medium' | 'high'>('medium');
-  const [exchangeRate, setExchangeRate] = useState(92);
   const [realBalance, setRealBalance] = useState(0);
-  const [platformLinks, setPlatformLinks] = useState({
-    telegramChannel: 'https://t.me/glowtrade',
-    telegramGroup: 'https://t.me/glowtradechat',
-    telegramSupport: 'https://t.me/glowtradesupport',
-    emailSupport: 'support@glowtrade.com',
-    apkUrl: '',
-  });
   const auth = useAuth();
   const financial = useFinancialState(auth.user?.id, auth.isAdmin);
+  const adminSettings = useAdminSettings();
 
-  // Fetch real balance from profiles
   const fetchBalance = useCallback(async () => {
     if (!auth.user?.id) return;
     const { data } = await supabase
@@ -52,65 +52,30 @@ const Index = () => {
       .select('balance, demo_balance')
       .eq('id', auth.user.id)
       .single();
-    if (data) {
-      setRealBalance(Number(data.balance) || 0);
-    }
+    if (data) setRealBalance(Number(data.balance) || 0);
   }, [auth.user?.id]);
 
-  useEffect(() => {
-    fetchBalance();
-  }, [fetchBalance]);
+  useEffect(() => { fetchBalance(); }, [fetchBalance]);
+  useEffect(() => { if (auth.user?.id) fetchBalance(); }, [financial.transactions, auth.user?.id, fetchBalance]);
 
-  // Re-fetch balance when transactions change
-  useEffect(() => {
-    if (auth.user?.id) fetchBalance();
-  }, [financial.transactions, auth.user?.id, fetchBalance]);
-
-  const {
-    assets: managedAssets,
-    activeAssets,
-    tradingAssets,
-    addAsset,
-    updateAsset,
-    removeAsset,
-    toggleActive,
-  } = useAssetManager();
-
-  const {
-    balance, isDemo, setIsDemo,
-    activeTrades, tradeHistory, investmentAmount, setInvestmentAmount,
-    expiryTime, setExpiryTime, selectedAsset, setSelectedAsset,
-    placeTrade, updateCurrentPrice,
-    resultTrade, dismissResult, forceUserResult,
-  } = useTradingState(tradingAssets);
-
+  const { assets: managedAssets, activeAssets, tradingAssets, addAsset, updateAsset, removeAsset, toggleActive } = useAssetManager();
+  const { balance, isDemo, setIsDemo, activeTrades, tradeHistory, investmentAmount, setInvestmentAmount, expiryTime, setExpiryTime, selectedAsset, setSelectedAsset, placeTrade, updateCurrentPrice, resultTrade, dismissResult, forceUserResult } = useTradingState(tradingAssets);
   const { currentPrice, priceHistory, direction, forceDirection, forcedDirection, marketMode, setMarketMode, isLive } = usePriceGenerator(selectedAsset.symbol);
 
-  useEffect(() => {
-    updateCurrentPrice(currentPrice);
-  }, [currentPrice, updateCurrentPrice]);
+  useEffect(() => { updateCurrentPrice(currentPrice); }, [currentPrice, updateCurrentPrice]);
 
   const { onlineUsers } = useLiveActivity(true);
   const displayBalance = isDemo ? balance : realBalance;
-
-  const handleSelectAssetFromWatchlist = (symbol: string) => {
-    const asset = tradingAssets.find(a => a.symbol === symbol);
-    if (asset) setSelectedAsset(asset);
-  };
 
   const handleTrade = (direction: 'higher' | 'lower') => {
     if (!isDemo && !auth.requireAuth()) return;
     placeTrade(direction);
   };
 
-  const handleSwitchToReal = () => {
-    if (!auth.requireAuth()) return;
-    setIsDemo(false);
-  };
-
   const handleToggleDemo = () => {
     if (isDemo) {
-      handleSwitchToReal();
+      if (!auth.requireAuth()) return;
+      setIsDemo(false);
     } else {
       setIsDemo(true);
     }
@@ -118,23 +83,14 @@ const Index = () => {
 
   return (
     <div className="h-screen w-screen flex flex-col bg-background overflow-hidden">
-      {auth.isGuest && (
-        <GuestBanner onLoginClick={() => auth.setShowAuthModal(true)} />
-      )}
+      {auth.isGuest && <GuestBanner onLoginClick={() => auth.setShowAuthModal(true)} />}
 
       <TopBar
-        selectedAsset={selectedAsset}
-        assets={tradingAssets}
-        onAssetChange={setSelectedAsset}
-        balance={displayBalance}
-        isDemo={isDemo}
-        onToggleDemo={handleToggleDemo}
-        isLoggedIn={auth.isLoggedIn}
-        userName={auth.user?.name}
-        onLoginClick={() => auth.setShowAuthModal(true)}
-        onLogout={auth.logout}
-        liveAssets={activeAssets}
-        onlineUsers={onlineUsers}
+        selectedAsset={selectedAsset} assets={tradingAssets} onAssetChange={setSelectedAsset}
+        balance={displayBalance} isDemo={isDemo} onToggleDemo={handleToggleDemo}
+        isLoggedIn={auth.isLoggedIn} userName={auth.user?.name}
+        onLoginClick={() => auth.setShowAuthModal(true)} onLogout={auth.logout}
+        liveAssets={activeAssets} onlineUsers={onlineUsers}
       />
 
       <div className="flex-1 flex overflow-hidden">
@@ -144,118 +100,66 @@ const Index = () => {
           <Route path="/" element={
             <div className="flex-1 flex flex-col md:flex-row overflow-hidden relative">
               <div className="flex-1 flex flex-col overflow-hidden pb-[180px] md:pb-0">
-                <TradingChart
-                  priceHistory={priceHistory}
-                  currentPrice={currentPrice}
-                  direction={direction}
-                  activeTrades={activeTrades}
-                  symbol={selectedAsset.symbol}
-                  expiryTime={expiryTime}
-                />
+                <TradingChart priceHistory={priceHistory} currentPrice={currentPrice} direction={direction} activeTrades={activeTrades} symbol={selectedAsset.symbol} expiryTime={expiryTime} />
               </div>
               <ActiveTrades trades={activeTrades} currentPrice={currentPrice} />
-              <ExecutionPanel
-                investmentAmount={investmentAmount}
-                onAmountChange={setInvestmentAmount}
-                expiryTime={expiryTime}
-                onExpiryChange={setExpiryTime}
-                onTrade={handleTrade}
-                balance={displayBalance}
-                payout={selectedAsset.payout}
-              />
+              <ExecutionPanel investmentAmount={investmentAmount} onAmountChange={setInvestmentAmount} expiryTime={expiryTime} onExpiryChange={setExpiryTime} onTrade={handleTrade} balance={displayBalance} payout={selectedAsset.payout} />
             </div>
           } />
           <Route path="/history" element={<HistoryPage tradeHistory={tradeHistory} />} />
           <Route path="/transactions" element={<TransactionHistory transactions={financial.transactions} />} />
           <Route path="/leaderboard" element={<LeaderboardPage />} />
           <Route path="/deposit" element={
-            <DepositPage
-              requireAuth={auth.requireAuth}
-              onDeposit={financial.addTransaction}
-              userId={auth.user?.id}
-            />
+            <DepositPage requireAuth={auth.requireAuth} onDeposit={financial.addTransaction} userId={auth.user?.id} userName={auth.user?.name} userEmail={auth.user?.email} />
           } />
-          <Route path="/withdrawal" element={
-            <WithdrawalPage
-              balance={displayBalance}
-              isDemo={isDemo}
-              requireAuth={auth.requireAuth}
-              userId={auth.user?.id}
-            />
-          } />
+          <Route path="/withdrawal" element={<WithdrawalPage balance={displayBalance} isDemo={isDemo} requireAuth={auth.requireAuth} userId={auth.user?.id} />} />
           <Route path="/referral" element={<ReferralPage />} />
           <Route path="/profile" element={
-            <ProfilePage
-              user={auth.user}
-              isLoggedIn={auth.isLoggedIn}
-              isDemo={isDemo}
-              balance={displayBalance}
-              realBalance={realBalance}
-              demoBalance={balance}
-              tradeHistory={tradeHistory}
-              onLogout={auth.logout}
-              onLoginClick={() => auth.setShowAuthModal(true)}
-              isAdmin={auth.isAdmin}
-              apkUrl={platformLinks.apkUrl}
-            />
+            <ProfilePage user={auth.user} isLoggedIn={auth.isLoggedIn} isDemo={isDemo} balance={displayBalance} realBalance={realBalance} demoBalance={balance} tradeHistory={tradeHistory} onLogout={auth.logout} onLoginClick={() => auth.setShowAuthModal(true)} isAdmin={auth.isAdmin} apkUrl={adminSettings.settings.apk_url} />
           } />
-          <Route path="/support" element={
-            <SupportPage
-              telegramSupport={platformLinks.telegramSupport}
-              emailSupport={platformLinks.emailSupport}
-            />
+          <Route path="/support" element={<SupportPage telegramSupport={adminSettings.settings.telegram_support} emailSupport={adminSettings.settings.email_support} />} />
+          <Route path="/join" element={<JoinUsPage telegramChannel={adminSettings.settings.telegram_channel} telegramGroup={adminSettings.settings.telegram_group} />} />
+          
+          {/* Admin routes */}
+          <Route path="/admin" element={<AdminLayout><AdminOverviewPage /></AdminLayout>} />
+          <Route path="/admin/deposits" element={
+            <AdminLayout>
+              <AdminDepositsPage depositRequests={financial.depositRequests} onApprove={(id) => financial.approveDeposit(id, () => playSuccessNotification())} onReject={financial.rejectDeposit} />
+            </AdminLayout>
           } />
-          <Route path="/join" element={
-            <JoinUsPage
-              telegramChannel={platformLinks.telegramChannel}
-              telegramGroup={platformLinks.telegramGroup}
-            />
+          <Route path="/admin/withdrawals" element={
+            <AdminLayout>
+              <AdminWithdrawalsPage withdrawalRequests={financial.withdrawalRequests} onApprove={(id) => financial.approveDeposit(id, () => playSuccessNotification())} onReject={financial.rejectDeposit} />
+            </AdminLayout>
           } />
-          <Route path="/admin" element={
-            <AdminDashboard
-              forcedDirection={forcedDirection}
-              onForceDirection={forceDirection}
-              marketMode={marketMode}
-              onMarketModeChange={setMarketMode}
-              isLive={isLive}
-              tradeHistory={tradeHistory}
-              onForceUserResult={forceUserResult}
-              managedAssets={managedAssets}
-              onAddAsset={addAsset}
-              onUpdateAsset={updateAsset}
-              onRemoveAsset={removeAsset}
-              onToggleAssetActive={toggleActive}
-              depositRequests={financial.depositRequests}
-              onApproveDeposit={(id) => financial.approveDeposit(id, () => { playSuccessNotification(); })}
-              onRejectDeposit={financial.rejectDeposit}
-              riskLevel={riskLevel}
-              onRiskChange={setRiskLevel}
-              exchangeRate={exchangeRate}
-              onExchangeRateChange={setExchangeRate}
-              platformLinks={platformLinks}
-              onPlatformLinksChange={setPlatformLinks}
-            />
+          <Route path="/admin/users" element={<AdminLayout><AdminUsersPage /></AdminLayout>} />
+          <Route path="/admin/assets" element={
+            <AdminLayout>
+              <AdminAssetsPage assets={managedAssets} onAdd={addAsset} onUpdate={updateAsset} onRemove={removeAsset} onToggleActive={toggleActive} />
+            </AdminLayout>
+          } />
+          <Route path="/admin/market" element={
+            <AdminLayout>
+              <AdminMarketPage forcedDirection={forcedDirection} onForceDirection={forceDirection} marketMode={marketMode} onMarketModeChange={setMarketMode} isLive={isLive} />
+            </AdminLayout>
+          } />
+          <Route path="/admin/risk" element={
+            <AdminLayout>
+              <AdminRiskPage riskLevel={adminSettings.settings.risk_level as any} onRiskChange={(l) => adminSettings.updateSettings({ risk_level: l })} exchangeRate={adminSettings.settings.exchange_rate} onExchangeRateChange={(r) => adminSettings.updateSettings({ exchange_rate: r })} />
+            </AdminLayout>
+          } />
+          <Route path="/admin/settings" element={
+            <AdminLayout>
+              <AdminSettingsPage settings={adminSettings.settings} onUpdate={adminSettings.updateSettings} />
+            </AdminLayout>
           } />
         </Routes>
       </div>
 
       <MobileNav />
-
       {resultTrade && <ResultModal trade={resultTrade} onDismiss={dismissResult} />}
-
-      <AdminPanel
-        isOpen={adminOpen}
-        onClose={() => setAdminOpen(false)}
-        forcedDirection={forcedDirection}
-        onForceDirection={forceDirection}
-      />
-
-      <AuthModal
-        isOpen={auth.showAuthModal}
-        onClose={() => auth.setShowAuthModal(false)}
-        onLogin={auth.login}
-        onRegister={auth.register}
-      />
+      <AdminPanel isOpen={adminOpen} onClose={() => setAdminOpen(false)} forcedDirection={forcedDirection} onForceDirection={forceDirection} />
+      <AuthModal isOpen={auth.showAuthModal} onClose={() => auth.setShowAuthModal(false)} onLogin={auth.login} onRegister={auth.register} />
     </div>
   );
 };
