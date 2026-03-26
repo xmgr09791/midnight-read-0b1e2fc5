@@ -36,11 +36,18 @@ export default function DepositPage({ requireAuth, onDeposit, userId, userName, 
     bank_holder_name: '',
     usdt_price: 93.5,
     trx_price: 0.27,
+    deposit_upi_enabled: true,
+    deposit_bank_enabled: true,
+    deposit_usdt_enabled: true,
+    deposit_trx_enabled: true,
+    withdraw_usdt_enabled: true,
+    withdraw_trx_enabled: true,
+    withdraw_inr_enabled: true,
   });
 
   useEffect(() => {
     const fetchSettings = async () => {
-      const { data } = await (supabase as any).from('admin_settings').select('upi_id, upi_qr_url, usdt_address, usdt_network, trx_address, bank_name, bank_account_number, bank_ifsc, bank_holder_name, usdt_price, trx_price').eq('id', 1).single();
+      const { data } = await (supabase as any).from('admin_settings').select('*').eq('id', 1).single();
       if (data) setSettings(prev => ({ ...prev, ...data }));
     };
     fetchSettings();
