@@ -97,9 +97,27 @@ export function AuthModal({ isOpen, onClose, onLogin, onRegister }: AuthModalPro
             </button>
           </div>
 
+          {mode === 'register' && (
+            <label className="flex items-start gap-2.5 cursor-pointer py-1">
+              <button type="button" onClick={() => setAgreed(!agreed)} className="mt-0.5 shrink-0">
+                {agreed ? (
+                  <CheckSquare size={18} className="text-primary" />
+                ) : (
+                  <Square size={18} className="text-muted-foreground" />
+                )}
+              </button>
+              <span className="text-[11px] text-muted-foreground leading-relaxed">
+                I agree to the{' '}
+                <button type="button" onClick={() => { onClose(); navigate('/terms'); }} className="text-primary font-semibold hover:underline">Terms & Conditions</button>
+                {' '}and{' '}
+                <button type="button" onClick={() => { onClose(); navigate('/privacy'); }} className="text-primary font-semibold hover:underline">Privacy Policy</button>
+              </span>
+            </label>
+          )}
+
           <button
             type="submit"
-            disabled={loading}
+            disabled={loading || (mode === 'register' && !agreed)}
             className="w-full h-12 rounded-xl gradient-green-btn text-primary-foreground font-bold text-sm glow-green hover:brightness-110 transition-all disabled:opacity-60 flex items-center justify-center gap-2"
           >
             {loading && <Loader2 size={16} className="animate-spin" />}
