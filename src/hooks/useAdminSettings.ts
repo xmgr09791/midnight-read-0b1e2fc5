@@ -89,6 +89,7 @@ export function useAdminSettings() {
         risk_level: data.risk_level || 'medium',
         usdt_price: Number(data.usdt_price) || 93.5,
         trx_price: Number(data.trx_price) || 0.27,
+        tds_percentage: Number(data.tds_percentage) ?? 5,
       });
     }
     setLoading(false);
