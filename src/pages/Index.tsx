@@ -41,6 +41,7 @@ import TermsPage from '@/pages/TermsPage';
 import PrivacyPage from '@/pages/PrivacyPage';
 import UserGuidePage from '@/pages/UserGuidePage';
 import RefundPage from '@/pages/RefundPage';
+import AboutPage from '@/pages/AboutPage';
 import { Footer } from '@/components/Footer';
 
 function PageWithFooter({ children }: { children: React.ReactNode }) {
@@ -132,6 +133,7 @@ const Index = () => {
           <Route path="/privacy" element={<PageWithFooter><PrivacyPage /></PageWithFooter>} />
           <Route path="/guide" element={<PageWithFooter><UserGuidePage /></PageWithFooter>} />
           <Route path="/refund" element={<PageWithFooter><RefundPage /></PageWithFooter>} />
+          <Route path="/about" element={<PageWithFooter><AboutPage telegramSupport={adminSettings.settings.telegram_support} emailSupport={adminSettings.settings.email_support} /></PageWithFooter>} />
           
           {/* Admin routes */}
           <Route path="/admin" element={<AdminLayout><AdminOverviewPage /></AdminLayout>} />

@@ -23,6 +23,9 @@ export function Footer() {
           <Link to="/support" className="text-[11px] text-muted-foreground hover:text-foreground transition-colors">
             Support
           </Link>
+          <Link to="/about" className="text-[11px] text-muted-foreground hover:text-foreground transition-colors">
+            About Us
+          </Link>
         </div>
       </div>
     </footer>
