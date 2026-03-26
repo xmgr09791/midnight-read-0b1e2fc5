@@ -10,9 +10,13 @@ interface MarketWatchlistProps {
 
 const CATEGORIES: { id: 'all' | AssetCategory; label: string }[] = [
   { id: 'all', label: 'All' },
-  { id: 'crypto', label: 'Crypto' },
-  { id: 'stocks', label: 'Stocks' },
-  { id: 'commodities', label: 'Commodities' },
+  { id: 'crypto', label: '₿ Crypto' },
+  { id: 'forex', label: '💱 Forex' },
+  { id: 'stocks', label: '📈 Stocks' },
+  { id: 'indices', label: '📊 Indices' },
+  { id: 'metals', label: '🥇 Metals' },
+  { id: 'energy', label: '⛽ Energy' },
+  { id: 'agriculture', label: '🌾 Agri' },
 ];
 
 type SortKey = 'name' | 'price' | 'change';
