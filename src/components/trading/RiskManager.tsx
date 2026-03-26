@@ -19,7 +19,7 @@ const RISK_CONFIG = {
   high: { label: 'HIGH', lossRate: 70, color: 'text-trading-red', bg: 'bg-trading-red/15', desc: '70% loss rate - max platform profit' },
 };
 
-export function RiskManager({ riskLevel, onRiskChange, exchangeRate, onExchangeRateChange }: RiskManagerProps) {
+export function RiskManager({ riskLevel, onRiskChange, exchangeRate, onExchangeRateChange, usdtPrice, onUsdtPriceChange, trxPrice, onTrxPriceChange }: RiskManagerProps) {
   const config = RISK_CONFIG[riskLevel];
 
   return (
