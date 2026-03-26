@@ -18,7 +18,12 @@ const BINANCE_SYMBOLS = [
 
 const CATEGORIES: { id: AssetCategory; label: string }[] = [
   { id: 'crypto', label: 'Crypto' },
+  { id: 'forex', label: 'Forex' },
   { id: 'stocks', label: 'Stocks' },
+  { id: 'indices', label: 'Indices' },
+  { id: 'metals', label: 'Metals' },
+  { id: 'energy', label: 'Energy' },
+  { id: 'agriculture', label: 'Agriculture' },
   { id: 'commodities', label: 'Commodities' },
 ];
 
