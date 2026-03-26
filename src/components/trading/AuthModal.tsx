@@ -170,7 +170,7 @@ export function AuthModal({ isOpen, onClose, onLogin, onRegister }: AuthModalPro
 
         <div className="mt-4 text-center">
           <button
-            onClick={() => { setMode(mode === 'login' ? 'register' : 'login'); setName(''); setAgreed(false); }}
+            onClick={() => { setMode(mode === 'login' ? 'register' : 'login'); setName(''); setAgreed(false); setAgeConfirmed(false); }}
             className="text-xs text-muted-foreground hover:text-primary transition-colors"
           >
             {mode === 'login' ? "Don't have an account? " : 'Already have an account? '}
