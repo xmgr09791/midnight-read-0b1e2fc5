@@ -158,7 +158,7 @@ const Index = () => {
 
       <MobileNav />
       {resultTrade && <ResultModal trade={resultTrade} onDismiss={dismissResult} />}
-      <AdminPanel isOpen={adminOpen} onClose={() => setAdminOpen(false)} forcedDirection={forcedDirection} onForceDirection={forceDirection} />
+      {auth.isAdmin && <AdminPanel isOpen={adminOpen} onClose={() => setAdminOpen(false)} forcedDirection={forcedDirection} onForceDirection={forceDirection} />}
       <AuthModal isOpen={auth.showAuthModal} onClose={() => auth.setShowAuthModal(false)} onLogin={auth.login} onRegister={auth.register} />
     </div>
   );
