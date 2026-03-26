@@ -37,6 +37,9 @@ import AdminAssetsPage from '@/pages/admin/AdminAssetsPage';
 import AdminMarketPage from '@/pages/admin/AdminMarketPage';
 import AdminRiskPage from '@/pages/admin/AdminRiskPage';
 import AdminSettingsPage from '@/pages/admin/AdminSettingsPage';
+import TermsPage from '@/pages/TermsPage';
+import PrivacyPage from '@/pages/PrivacyPage';
+import UserGuidePage from '@/pages/UserGuidePage';
 
 const Index = () => {
   const [adminOpen, setAdminOpen] = useState(false);
