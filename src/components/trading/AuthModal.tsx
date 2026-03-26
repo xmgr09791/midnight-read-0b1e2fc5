@@ -18,6 +18,7 @@ export function AuthModal({ isOpen, onClose, onLogin, onRegister }: AuthModalPro
   const [showPass, setShowPass] = useState(false);
   const [loading, setLoading] = useState(false);
   const [agreed, setAgreed] = useState(false);
+  const [ageConfirmed, setAgeConfirmed] = useState(false);
   const navigate = useNavigate();
 
   if (!isOpen) return null;
