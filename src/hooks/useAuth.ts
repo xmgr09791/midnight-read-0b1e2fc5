@@ -1,9 +1,16 @@
 import { useState, useCallback, useEffect } from 'react';
+import { supabase } from '@/integrations/supabase/client';
 import { toast } from '@/hooks/use-toast';
+
+interface AuthUser {
+  id: string;
+  name: string;
+  email: string;
+}
 
 interface AuthState {
   isLoggedIn: boolean;
-  user: { id: string; name: string; email: string } | null;
+  user: AuthUser | null;
   isGuest: boolean;
   isAdmin: boolean;
   loading: boolean;
@@ -19,95 +26,76 @@ export function useAuth() {
   });
   const [showAuthModal, setShowAuthModal] = useState(false);
 
-  // Load session
-  useEffect(() => {
-    const load = async () => {
-      try {
-        const res = await fetch('/api/auth/me', { credentials: 'include' });
-        const data = await res.json();
-        if (data?.user) {
-          setAuth({
-            isLoggedIn: true,
-            user: data.user,
-            isGuest: false,
-            isAdmin: !!data.isAdmin,
-            loading: false,
-          });
-        } else {
-          setAuth({ isLoggedIn: false, user: null, isGuest: true, isAdmin: false, loading: false });
-        }
-      } catch {
-        setAuth(prev => ({ ...prev, loading: false }));
-      }
-    };
-    load();
+  const loadProfile = useCallback(async (userId: string, email?: string) => {
+    const { data: profile } = await supabase
+      .from('profiles')
+      .select('name, is_admin')
+      .eq('id', userId)
+      .single();
+
+    setAuth({
+      isLoggedIn: true,
+      user: {
+        id: userId,
+        name: profile?.name || email?.split('@')[0] || 'User',
+        email: email || '',
+      },
+      isGuest: false,
+      isAdmin: !!profile?.is_admin,
+      loading: false,
+    });
   }, []);
 
-  const login = useCallback(async (email: string, password: string) => {
-    try {
-      const res = await fetch('/api/auth/login', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        credentials: 'include',
-        body: JSON.stringify({ email, password }),
-      });
-      const data = await res.json();
-      if (!res.ok) {
-        toast({ title: 'Login Failed', description: data?.error || 'Invalid credentials', variant: 'destructive' });
-        return false;
+  useEffect(() => {
+    const { data: { subscription } } = supabase.auth.onAuthStateChange(async (_event, session) => {
+      if (session?.user) {
+        // Use setTimeout to avoid potential deadlock with Supabase auth
+        setTimeout(() => loadProfile(session.user.id, session.user.email), 0);
+      } else {
+        setAuth({ isLoggedIn: false, user: null, isGuest: true, isAdmin: false, loading: false });
       }
-      setAuth({
-        isLoggedIn: true,
-        user: data.user,
-        isGuest: false,
-        isAdmin: !!data.isAdmin,
-        loading: false,
-      });
-      setShowAuthModal(false);
-      toast({ title: 'Welcome back!' });
-      return true;
-    } catch {
-      toast({ title: 'Login Failed', description: 'Network error', variant: 'destructive' });
+    });
+
+    supabase.auth.getSession().then(({ data: { session } }) => {
+      if (session?.user) {
+        loadProfile(session.user.id, session.user.email);
+      } else {
+        setAuth(prev => ({ ...prev, loading: false }));
+      }
+    });
+
+    return () => subscription.unsubscribe();
+  }, [loadProfile]);
+
+  const login = useCallback(async (email: string, password: string) => {
+    const { error } = await supabase.auth.signInWithPassword({ email, password });
+    if (error) {
+      toast({ title: 'Login Failed', description: error.message, variant: 'destructive' });
       return false;
     }
+    setShowAuthModal(false);
+    toast({ title: 'Welcome back!' });
+    return true;
   }, []);
 
   const register = useCallback(async (name: string, email: string, password: string) => {
-    try {
-      const res = await fetch('/api/auth/register', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        credentials: 'include',
-        body: JSON.stringify({ name, email, password }),
-      });
-      const data = await res.json();
-      if (!res.ok) {
-        toast({ title: 'Registration Failed', description: data?.error || 'Could not register', variant: 'destructive' });
-        return false;
-      }
-      setAuth({
-        isLoggedIn: true,
-        user: data.user,
-        isGuest: false,
-        isAdmin: !!data.isAdmin,
-        loading: false,
-      });
-      setShowAuthModal(false);
-      toast({ title: 'Account created!', description: 'You are now logged in.' });
-      return true;
-    } catch {
-      toast({ title: 'Registration Failed', description: 'Network error', variant: 'destructive' });
+    const { error } = await supabase.auth.signUp({
+      email,
+      password,
+      options: { data: { name } },
+    });
+    if (error) {
+      toast({ title: 'Registration Failed', description: error.message, variant: 'destructive' });
       return false;
     }
+    setShowAuthModal(false);
+    toast({ title: 'Account created!', description: 'You are now logged in.' });
+    return true;
   }, []);
 
   const logout = useCallback(async () => {
-    try {
-      await fetch('/api/auth/logout', { method: 'POST', credentials: 'include' });
-    } finally {
-      setAuth({ isLoggedIn: false, user: null, isGuest: true, isAdmin: false, loading: false });
-      toast({ title: 'Logged out' });
-    }
+    await supabase.auth.signOut();
+    toast({ title: 'Logged out' });
   }, []);
 
   const requireAuth = useCallback((): boolean => {
