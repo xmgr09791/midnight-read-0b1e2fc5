@@ -112,7 +112,7 @@ const Index = () => {
           <Route path="/deposit" element={
             <DepositPage requireAuth={auth.requireAuth} onDeposit={financial.addTransaction} userId={auth.user?.id} userName={auth.user?.name} userEmail={auth.user?.email} />
           } />
-          <Route path="/withdrawal" element={<WithdrawalPage balance={displayBalance} isDemo={isDemo} requireAuth={auth.requireAuth} userId={auth.user?.id} />} />
+          <Route path="/withdrawal" element={<WithdrawalPage balance={displayBalance} isDemo={isDemo} requireAuth={auth.requireAuth} userId={auth.user?.id} userName={auth.user?.name} userEmail={auth.user?.email} />} />
           <Route path="/referral" element={<ReferralPage />} />
           <Route path="/profile" element={
             <ProfilePage user={auth.user} isLoggedIn={auth.isLoggedIn} isDemo={isDemo} balance={displayBalance} realBalance={realBalance} demoBalance={balance} tradeHistory={tradeHistory} onLogout={auth.logout} onLoginClick={() => auth.setShowAuthModal(true)} isAdmin={auth.isAdmin} apkUrl={adminSettings.settings.apk_url} />
