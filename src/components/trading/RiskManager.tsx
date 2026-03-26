@@ -7,6 +7,10 @@ interface RiskManagerProps {
   onRiskChange: (level: RiskLevel) => void;
   exchangeRate: number;
   onExchangeRateChange: (rate: number) => void;
+  usdtPrice: number;
+  onUsdtPriceChange: (price: number) => void;
+  trxPrice: number;
+  onTrxPriceChange: (price: number) => void;
 }
 
 const RISK_CONFIG = {
