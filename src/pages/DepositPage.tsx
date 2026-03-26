@@ -34,12 +34,14 @@ export default function DepositPage({ requireAuth, onDeposit, userId, userName, 
     bank_account_number: '',
     bank_ifsc: '',
     bank_holder_name: '',
+    usdt_price: 93.5,
+    trx_price: 0.27,
   });
 
   useEffect(() => {
     const fetchSettings = async () => {
-      const { data } = await (supabase as any).from('admin_settings').select('upi_id, upi_qr_url, usdt_address, usdt_network, trx_address, bank_name, bank_account_number, bank_ifsc, bank_holder_name').eq('id', 1).single();
-      if (data) setSettings(data);
+      const { data } = await (supabase as any).from('admin_settings').select('upi_id, upi_qr_url, usdt_address, usdt_network, trx_address, bank_name, bank_account_number, bank_ifsc, bank_holder_name, usdt_price, trx_price').eq('id', 1).single();
+      if (data) setSettings(prev => ({ ...prev, ...data }));
     };
     fetchSettings();
   }, []);
@@ -66,13 +68,24 @@ export default function DepositPage({ requireAuth, onDeposit, userId, userName, 
     setTimeout(() => { setSubmitted(false); setAmount(''); setTxnId(''); }, 3000);
   };
 
-  const inrToCredits = amount ? (parseFloat(amount) / inrRate).toFixed(2) : '0.00';
+  const usdtPriceInr = settings.usdt_price || 93.5;
+  const trxPriceInr = settings.trx_price || 0.27;
+
+  // INR → USD credits: INR / USDT price (since 1 USDT ≈ 1 USD)
+  const inrToCredits = amount ? (parseFloat(amount) / usdtPriceInr).toFixed(2) : '0.00';
+  
   const cryptoToCredits = (amt: string, crypto: string) => {
     const val = parseFloat(amt);
     if (!val) return '0.00';
-    if (crypto === 'usdt') return val.toFixed(2);
-    if (crypto === 'trx') return (val * rates.TRX).toFixed(2);
+    if (crypto === 'usdt') return val.toFixed(2); // 1 USDT = 1 USD
+    if (crypto === 'trx') return ((val * trxPriceInr) / usdtPriceInr).toFixed(2); // TRX → INR → USD
     return '0.00';
+  };
+
+  // For withdrawal: USD → crypto amount
+  const usdToCrypto = (usdAmt: number, crypto: string) => {
+    if (crypto === 'usdt') return usdAmt.toFixed(2) + ' USDT';
+    return (usdAmt / (trxPriceInr / usdtPriceInr)).toFixed(2) + ' TRX';
   };
 
   const depositMethods = [
@@ -199,11 +212,19 @@ export default function DepositPage({ requireAuth, onDeposit, userId, userName, 
               </div>
 
               {amount && parseFloat(amount) > 0 && (
-                <div className="glass-card rounded-lg p-3 flex items-center justify-between animate-fade-in">
-                  <span className="text-[10px] text-muted-foreground uppercase">Trading Credits</span>
-                  <span className="font-mono font-bold text-trading-green text-sm">
-                    ≈ ${method === 'inr' ? inrToCredits : cryptoToCredits(amount, method)} USD
-                  </span>
+                <div className="glass-card rounded-lg p-3 space-y-1.5 animate-fade-in">
+                  <div className="flex items-center justify-between">
+                    <span className="text-[10px] text-muted-foreground uppercase">Trading Credits</span>
+                    <span className="font-mono font-bold text-trading-green text-sm">
+                      ≈ ${method === 'inr' ? inrToCredits : cryptoToCredits(amount, method)} USD
+                    </span>
+                  </div>
+                  <div className="flex items-center justify-between">
+                    <span className="text-[10px] text-muted-foreground uppercase">Rate Used</span>
+                    <span className="font-mono text-xs text-muted-foreground">
+                      {method === 'inr' ? `1 USD = ₹${usdtPriceInr}` : method === 'usdt' ? `1 USDT = ₹${usdtPriceInr}` : `1 TRX = ₹${trxPriceInr}`}
+                    </span>
+                  </div>
                 </div>
               )}
 
@@ -247,11 +268,19 @@ export default function DepositPage({ requireAuth, onDeposit, userId, userName, 
               </div>
 
               {amount && parseFloat(amount) > 0 && (
-                <div className="glass-card rounded-lg p-3 flex items-center justify-between animate-fade-in">
-                  <span className="text-[10px] text-muted-foreground uppercase">You Receive</span>
-                  <span className="font-mono font-bold text-foreground text-sm">
-                    ≈ {withdrawMethod === 'usdt' ? parseFloat(amount).toFixed(2) + ' USDT' : (parseFloat(amount) / rates.TRX).toFixed(2) + ' TRX'}
-                  </span>
+                <div className="glass-card rounded-lg p-3 space-y-1.5 animate-fade-in">
+                  <div className="flex items-center justify-between">
+                    <span className="text-[10px] text-muted-foreground uppercase">You Receive</span>
+                    <span className="font-mono font-bold text-foreground text-sm">
+                      ≈ {usdToCrypto(parseFloat(amount), withdrawMethod)}
+                    </span>
+                  </div>
+                  <div className="flex items-center justify-between">
+                    <span className="text-[10px] text-muted-foreground uppercase">INR Value</span>
+                    <span className="font-mono text-xs text-muted-foreground">
+                      ≈ ₹{(parseFloat(amount) * usdtPriceInr).toFixed(2)}
+                    </span>
+                  </div>
                 </div>
               )}
 
@@ -287,10 +316,10 @@ export default function DepositPage({ requireAuth, onDeposit, userId, userName, 
         )}
 
         <div className="mt-6 glass-card rounded-xl p-3">
-          <p className="text-[9px] text-muted-foreground uppercase tracking-wider mb-2 text-center">Live Market Rates</p>
+          <p className="text-[9px] text-muted-foreground uppercase tracking-wider mb-2 text-center">Platform Rates (Set by Admin)</p>
           <div className="flex justify-center gap-4 text-[11px] font-mono">
-            <span className="text-muted-foreground">1 USD = <span className="text-foreground font-semibold">₹{inrRate}</span></span>
-            <span className="text-muted-foreground">TRX = <span className="text-foreground font-semibold">${rates.TRX.toFixed(4)}</span></span>
+            <span className="text-muted-foreground">1 USDT = <span className="text-foreground font-semibold">₹{usdtPriceInr}</span></span>
+            <span className="text-muted-foreground">1 TRX = <span className="text-foreground font-semibold">₹{trxPriceInr}</span></span>
           </div>
         </div>
       </div>
