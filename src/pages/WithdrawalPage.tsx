@@ -28,13 +28,19 @@ export default function WithdrawalPage({ balance, isDemo, requireAuth, userId, u
   const [submitted, setSubmitted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [tdsPercent, setTdsPercent] = useState(5);
+  const [usdtPrice, setUsdtPrice] = useState(93.5);
+  const [trxPrice, setTrxPrice] = useState(0.27);
 
   useEffect(() => {
-    const fetchTds = async () => {
-      const { data } = await (supabase as any).from('admin_settings').select('tds_percentage').eq('id', 1).single();
-      if (data) setTdsPercent(Number(data.tds_percentage) || 5);
+    const fetchSettings = async () => {
+      const { data } = await (supabase as any).from('admin_settings').select('tds_percentage, usdt_price, trx_price').eq('id', 1).single();
+      if (data) {
+        setTdsPercent(Number(data.tds_percentage) || 5);
+        setUsdtPrice(Number(data.usdt_price) || 93.5);
+        setTrxPrice(Number(data.trx_price) || 0.27);
+      }
     };
-    fetchTds();
+    fetchSettings();
   }, []);
 
   const selectedMethod = METHODS.find(m => m.id === method)!;
@@ -42,6 +48,14 @@ export default function WithdrawalPage({ balance, isDemo, requireAuth, userId, u
   const tdsAmount = numAmount * (tdsPercent / 100);
   const netAmount = numAmount - tdsAmount;
   const isValid = numAmount >= selectedMethod.min && numAmount <= balance && walletAddress.trim().length > 5;
+
+  // Convert net USD to crypto/INR based on admin prices
+  const getReceiveAmount = () => {
+    if (method === 'USDT') return `${netAmount.toFixed(2)} USDT`;
+    if (method === 'TRX') return `${(netAmount / (trxPrice / usdtPrice)).toFixed(2)} TRX`;
+    if (method === 'INR') return `₹${(netAmount * usdtPrice).toFixed(2)}`;
+    return '';
+  };
 
   const handleSubmit = async () => {
     if (!requireAuth()) return;
