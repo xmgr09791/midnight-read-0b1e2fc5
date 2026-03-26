@@ -28,13 +28,19 @@ export default function WithdrawalPage({ balance, isDemo, requireAuth, userId, u
   const [submitted, setSubmitted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [tdsPercent, setTdsPercent] = useState(5);
+  const [usdtPrice, setUsdtPrice] = useState(93.5);
+  const [trxPrice, setTrxPrice] = useState(0.27);
 
   useEffect(() => {
-    const fetchTds = async () => {
-      const { data } = await (supabase as any).from('admin_settings').select('tds_percentage').eq('id', 1).single();
-      if (data) setTdsPercent(Number(data.tds_percentage) || 5);
+    const fetchSettings = async () => {
+      const { data } = await (supabase as any).from('admin_settings').select('tds_percentage, usdt_price, trx_price').eq('id', 1).single();
+      if (data) {
+        setTdsPercent(Number(data.tds_percentage) || 5);
+        setUsdtPrice(Number(data.usdt_price) || 93.5);
+        setTrxPrice(Number(data.trx_price) || 0.27);
+      }
     };
-    fetchTds();
+    fetchSettings();
   }, []);
 
   const selectedMethod = METHODS.find(m => m.id === method)!;
@@ -42,6 +48,14 @@ export default function WithdrawalPage({ balance, isDemo, requireAuth, userId, u
   const tdsAmount = numAmount * (tdsPercent / 100);
   const netAmount = numAmount - tdsAmount;
   const isValid = numAmount >= selectedMethod.min && numAmount <= balance && walletAddress.trim().length > 5;
+
+  // Convert net USD to crypto/INR based on admin prices
+  const getReceiveAmount = () => {
+    if (method === 'USDT') return `${netAmount.toFixed(2)} USDT`;
+    if (method === 'TRX') return `${(netAmount / (trxPrice / usdtPrice)).toFixed(2)} TRX`;
+    if (method === 'INR') return `₹${(netAmount * usdtPrice).toFixed(2)}`;
+    return '';
+  };
 
   const handleSubmit = async () => {
     if (!requireAuth()) return;
@@ -168,9 +182,18 @@ export default function WithdrawalPage({ balance, isDemo, requireAuth, userId, u
               <span className="text-trading-red font-semibold">TDS ({tdsPercent}%)</span>
               <span className="font-mono font-bold text-trading-red">- ${tdsAmount.toFixed(2)}</span>
             </div>
-            <div className="border-t border-border pt-2 flex items-center justify-between text-sm">
-              <span className="text-muted-foreground font-semibold">You Receive</span>
-              <span className="font-mono font-bold text-trading-green text-base">${netAmount.toFixed(2)}</span>
+            <div className="border-t border-border pt-2 space-y-1.5">
+              <div className="flex items-center justify-between text-sm">
+                <span className="text-muted-foreground font-semibold">Net (USD)</span>
+                <span className="font-mono font-bold text-foreground">${netAmount.toFixed(2)}</span>
+              </div>
+              <div className="flex items-center justify-between text-sm">
+                <span className="text-trading-green font-semibold">You Receive</span>
+                <span className="font-mono font-bold text-trading-green text-base">{getReceiveAmount()}</span>
+              </div>
+              <div className="text-[10px] text-muted-foreground text-right">
+                Rate: {method === 'USDT' ? `1 USDT = ₹${usdtPrice}` : method === 'TRX' ? `1 TRX = ₹${trxPrice}` : `1 USD = ₹${usdtPrice}`}
+              </div>
             </div>
           </div>
         )}
