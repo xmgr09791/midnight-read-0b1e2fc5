@@ -14,6 +14,108 @@ export type Database = {
   }
   public: {
     Tables: {
+      admin_settings: {
+        Row: {
+          apk_url: string
+          bank_account_number: string
+          bank_holder_name: string
+          bank_ifsc: string
+          bank_name: string
+          email_support: string
+          exchange_rate: number
+          gift_amount: number
+          gift_enabled: boolean
+          id: number
+          risk_level: string
+          telegram_bot_token: string
+          telegram_channel: string
+          telegram_chat_id: string
+          telegram_group: string
+          telegram_support: string
+          trx_address: string
+          updated_at: string
+          upi_id: string
+          upi_qr_url: string
+          usdt_address: string
+          usdt_network: string
+        }
+        Insert: {
+          apk_url?: string
+          bank_account_number?: string
+          bank_holder_name?: string
+          bank_ifsc?: string
+          bank_name?: string
+          email_support?: string
+          exchange_rate?: number
+          gift_amount?: number
+          gift_enabled?: boolean
+          id: number
+          risk_level?: string
+          telegram_bot_token?: string
+          telegram_channel?: string
+          telegram_chat_id?: string
+          telegram_group?: string
+          telegram_support?: string
+          trx_address?: string
+          updated_at?: string
+          upi_id?: string
+          upi_qr_url?: string
+          usdt_address?: string
+          usdt_network?: string
+        }
+        Update: {
+          apk_url?: string
+          bank_account_number?: string
+          bank_holder_name?: string
+          bank_ifsc?: string
+          bank_name?: string
+          email_support?: string
+          exchange_rate?: number
+          gift_amount?: number
+          gift_enabled?: boolean
+          id?: number
+          risk_level?: string
+          telegram_bot_token?: string
+          telegram_channel?: string
+          telegram_chat_id?: string
+          telegram_group?: string
+          telegram_support?: string
+          trx_address?: string
+          updated_at?: string
+          upi_id?: string
+          upi_qr_url?: string
+          usdt_address?: string
+          usdt_network?: string
+        }
+        Relationships: []
+      }
+      notification_log: {
+        Row: {
+          details: string | null
+          event_type: string
+          id: string
+          sent_at: string
+          user_email: string | null
+          user_name: string | null
+        }
+        Insert: {
+          details?: string | null
+          event_type: string
+          id?: string
+          sent_at?: string
+          user_email?: string | null
+          user_name?: string | null
+        }
+        Update: {
+          details?: string | null
+          event_type?: string
+          id?: string
+          sent_at?: string
+          user_email?: string | null
+          user_name?: string | null
+        }
+        Relationships: []
+      }
       profiles: {
         Row: {
           balance: number

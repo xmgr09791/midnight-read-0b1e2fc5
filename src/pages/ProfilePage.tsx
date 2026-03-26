@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from '@/hooks/use-toast';
+import { sendNotification } from '@/lib/notifications';
 import type { Trade } from '@/hooks/useTradingState';
 
 interface ProfilePageProps {
@@ -48,6 +49,7 @@ export default function ProfilePage({ user, isLoggedIn, isDemo, balance, realBal
       toast({ title: 'Failed', description: error.message, variant: 'destructive' });
     } else {
       toast({ title: 'Password Updated', description: 'Your password has been changed successfully.' });
+      sendNotification('password_change', user?.email, user?.name);
       setShowPasswordChange(false);
       setNewPassword('');
       setConfirmPassword('');

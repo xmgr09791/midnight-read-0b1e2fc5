@@ -1,6 +1,7 @@
 import { useState, useCallback, useEffect } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from '@/hooks/use-toast';
+import { sendNotification } from '@/lib/notifications';
 
 export interface Transaction {
   id: string;
@@ -33,9 +34,9 @@ export interface DepositRequest {
 export function useFinancialState(userId?: string, isAdmin?: boolean) {
   const [transactions, setTransactions] = useState<Transaction[]>([]);
   const [depositRequests, setDepositRequests] = useState<DepositRequest[]>([]);
+  const [withdrawalRequests, setWithdrawalRequests] = useState<DepositRequest[]>([]);
   const [loading, setLoading] = useState(true);
 
-  // Fetch transactions
   const fetchTransactions = useCallback(async () => {
     if (!userId) return;
 
@@ -70,7 +71,6 @@ export function useFinancialState(userId?: string, isAdmin?: boolean) {
 
     setTransactions(mapped);
 
-    // For admin: build deposit requests with user names
     if (isAdmin) {
       const userIds = [...new Set(mapped.map(t => t.userId))];
       const { data: profiles } = await supabase
@@ -80,8 +80,8 @@ export function useFinancialState(userId?: string, isAdmin?: boolean) {
 
       const nameMap = new Map((profiles || []).map((p: any) => [p.id, p.name]));
 
-      const requests: DepositRequest[] = mapped
-        .filter(t => t.type === 'deposit')
+      const buildRequests = (type: 'deposit' | 'withdrawal') => mapped
+        .filter(t => t.type === type)
         .map(t => ({
           id: t.id,
           userId: t.userId,
@@ -95,7 +95,8 @@ export function useFinancialState(userId?: string, isAdmin?: boolean) {
           date: t.date,
         }));
 
-      setDepositRequests(requests);
+      setDepositRequests(buildRequests('deposit'));
+      setWithdrawalRequests(buildRequests('withdrawal'));
     }
 
     setLoading(false);
@@ -105,21 +106,18 @@ export function useFinancialState(userId?: string, isAdmin?: boolean) {
     fetchTransactions();
   }, [fetchTransactions]);
 
-  // Real-time subscription
   useEffect(() => {
     if (!userId) return;
-
     const channel = supabase
       .channel('transactions-changes')
       .on('postgres_changes', { event: '*', schema: 'public', table: 'transactions' }, () => {
         fetchTransactions();
       })
       .subscribe();
-
     return () => { supabase.removeChannel(channel); };
   }, [userId, fetchTransactions]);
 
-  const addTransaction = useCallback(async (txn: { type: 'deposit' | 'withdrawal'; amount: number; method: 'INR' | 'USDT' | 'TRX'; referenceId: string; status: 'pending'; creditsAmount: number; walletAddress?: string }) => {
+  const addTransaction = useCallback(async (txn: { type: 'deposit' | 'withdrawal'; amount: number; method: 'INR' | 'USDT' | 'TRX'; referenceId: string; status: 'pending'; creditsAmount: number; walletAddress?: string }, userName?: string, userEmail?: string) => {
     if (!userId) return;
 
     const { error } = await supabase.from('transactions').insert({
@@ -139,11 +137,19 @@ export function useFinancialState(userId?: string, isAdmin?: boolean) {
     }
 
     toast({ title: 'Submitted!', description: 'Your request is pending admin approval.' });
+    
+    // Send TG notification
+    sendNotification(
+      txn.type,
+      userEmail,
+      userName,
+      `Amount: ${txn.amount} ${txn.method} | Credits: $${txn.creditsAmount} | Ref: ${txn.referenceId}`
+    );
+    
     fetchTransactions();
   }, [userId, fetchTransactions]);
 
   const approveDeposit = useCallback(async (id: string, addBalanceCb?: () => void) => {
-    // Get transaction details
     const { data: txn } = await supabase
       .from('transactions')
       .select('*')
@@ -152,7 +158,6 @@ export function useFinancialState(userId?: string, isAdmin?: boolean) {
 
     if (!txn) return;
 
-    // Update transaction status
     const { error } = await supabase
       .from('transactions')
       .update({ status: 'approved' })
@@ -163,26 +168,57 @@ export function useFinancialState(userId?: string, isAdmin?: boolean) {
       return;
     }
 
-    // Add credits to user's balance
-    const { data: profile } = await supabase
-      .from('profiles')
-      .select('balance')
-      .eq('id', txn.user_id)
-      .single();
-
-    if (profile) {
-      await supabase
+    if (txn.type === 'deposit') {
+      const { data: profile } = await supabase
         .from('profiles')
-        .update({ balance: Number(profile.balance) + Number(txn.credits_amount) })
-        .eq('id', txn.user_id);
+        .select('balance, name, email')
+        .eq('id', txn.user_id)
+        .single();
+
+      if (profile) {
+        await supabase
+          .from('profiles')
+          .update({ balance: Number(profile.balance) + Number(txn.credits_amount) })
+          .eq('id', txn.user_id);
+
+        sendNotification(
+          `${txn.type}_approved`,
+          profile.email || '',
+          profile.name || '',
+          `$${txn.credits_amount} credits added`
+        );
+      }
+    } else {
+      // Withdrawal approved
+      const { data: profile } = await supabase
+        .from('profiles')
+        .select('balance, name, email')
+        .eq('id', txn.user_id)
+        .single();
+      
+      if (profile) {
+        await supabase
+          .from('profiles')
+          .update({ balance: Math.max(0, Number(profile.balance) - Number(txn.credits_amount)) })
+          .eq('id', txn.user_id);
+
+        sendNotification(
+          'withdrawal_approved',
+          profile.email || '',
+          profile.name || '',
+          `$${txn.credits_amount} withdrawn`
+        );
+      }
     }
 
     addBalanceCb?.();
-    toast({ title: 'Approved!', description: `$${txn.credits_amount} credits added.` });
+    toast({ title: 'Approved!', description: `$${txn.credits_amount} processed.` });
     fetchTransactions();
   }, [fetchTransactions]);
 
   const rejectDeposit = useCallback(async (id: string, reason: string) => {
+    const { data: txn } = await supabase.from('transactions').select('*, profiles!inner(name, email)').eq('id', id).single();
+    
     const { error } = await supabase
       .from('transactions')
       .update({ status: 'rejected', reject_reason: reason })
@@ -193,16 +229,15 @@ export function useFinancialState(userId?: string, isAdmin?: boolean) {
       return;
     }
 
-    toast({ title: 'Rejected', description: 'Deposit has been rejected.' });
+    toast({ title: 'Rejected', description: 'Request has been rejected.' });
     fetchTransactions();
   }, [fetchTransactions]);
-
-  const pendingDeposits = depositRequests.filter(d => d.status === 'pending');
 
   return {
     transactions,
     depositRequests,
-    pendingDeposits,
+    withdrawalRequests,
+    pendingDeposits: depositRequests.filter(d => d.status === 'pending'),
     addTransaction,
     approveDeposit,
     rejectDeposit,
