@@ -14,7 +14,84 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      profiles: {
+        Row: {
+          balance: number
+          created_at: string
+          demo_balance: number
+          email: string | null
+          id: string
+          is_admin: boolean
+          name: string
+          updated_at: string
+        }
+        Insert: {
+          balance?: number
+          created_at?: string
+          demo_balance?: number
+          email?: string | null
+          id: string
+          is_admin?: boolean
+          name?: string
+          updated_at?: string
+        }
+        Update: {
+          balance?: number
+          created_at?: string
+          demo_balance?: number
+          email?: string | null
+          id?: string
+          is_admin?: boolean
+          name?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      transactions: {
+        Row: {
+          amount: number
+          created_at: string
+          credits_amount: number
+          id: string
+          method: string
+          reference_id: string | null
+          reject_reason: string | null
+          status: string
+          type: string
+          updated_at: string
+          user_id: string
+          wallet_address: string | null
+        }
+        Insert: {
+          amount: number
+          created_at?: string
+          credits_amount?: number
+          id?: string
+          method: string
+          reference_id?: string | null
+          reject_reason?: string | null
+          status?: string
+          type: string
+          updated_at?: string
+          user_id: string
+          wallet_address?: string | null
+        }
+        Update: {
+          amount?: number
+          created_at?: string
+          credits_amount?: number
+          id?: string
+          method?: string
+          reference_id?: string | null
+          reject_reason?: string | null
+          status?: string
+          type?: string
+          updated_at?: string
+          user_id?: string
+          wallet_address?: string | null
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
