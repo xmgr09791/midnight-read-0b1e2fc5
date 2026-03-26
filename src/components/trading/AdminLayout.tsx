@@ -1,5 +1,7 @@
 import { Shield, BarChart3, Users, ArrowDownToLine, ArrowUpFromLine, Coins, Activity, Gauge, Settings } from 'lucide-react';
-import { useNavigate, useLocation } from 'react-router-dom';
+import { useNavigate, useLocation, Navigate } from 'react-router-dom';
+import { useEffect, useState } from 'react';
+import { supabase } from '@/integrations/supabase/client';
 
 const adminNav = [
   { path: '/admin', label: 'Overview', icon: BarChart3 },
@@ -15,10 +17,39 @@ const adminNav = [
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
   const navigate = useNavigate();
   const location = useLocation();
+  const [isAdmin, setIsAdmin] = useState<boolean | null>(null);
+
+  useEffect(() => {
+    const checkAdmin = async () => {
+      const { data: { session } } = await supabase.auth.getSession();
+      if (!session?.user) {
+        setIsAdmin(false);
+        return;
+      }
+      const { data } = await supabase
+        .from('profiles')
+        .select('is_admin')
+        .eq('id', session.user.id)
+        .single();
+      setIsAdmin(!!data?.is_admin);
+    };
+    checkAdmin();
+  }, []);
+
+  if (isAdmin === null) {
+    return (
+      <div className="flex-1 flex items-center justify-center">
+        <div className="w-6 h-6 border-2 border-primary border-t-transparent rounded-full animate-spin" />
+      </div>
+    );
+  }
+
+  if (!isAdmin) {
+    return <Navigate to="/" replace />;
+  }
 
   return (
     <div className="flex-1 flex overflow-hidden">
-      {/* Admin sidebar - desktop */}
       <aside className="hidden md:flex flex-col w-48 bg-card border-r border-border py-4 px-2 gap-1 overflow-y-auto">
         <div className="flex items-center gap-2 px-3 mb-4">
           <Shield size={18} className="text-trading-gold" />
@@ -37,7 +68,6 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
         ))}
       </aside>
 
-      {/* Admin tabs - mobile */}
       <div className="flex-1 flex flex-col overflow-hidden">
         <div className="md:hidden flex gap-1 px-3 pt-3 overflow-x-auto">
           {adminNav.map(item => (

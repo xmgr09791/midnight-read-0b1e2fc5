@@ -94,7 +94,7 @@ const Index = () => {
       />
 
       <div className="flex-1 flex overflow-hidden">
-        <TradingSidebar onAdminOpen={() => setAdminOpen(true)} />
+        <TradingSidebar onAdminOpen={() => setAdminOpen(true)} isAdmin={auth.isAdmin} />
 
         <Routes>
           <Route path="/" element={
@@ -158,7 +158,7 @@ const Index = () => {
 
       <MobileNav />
       {resultTrade && <ResultModal trade={resultTrade} onDismiss={dismissResult} />}
-      <AdminPanel isOpen={adminOpen} onClose={() => setAdminOpen(false)} forcedDirection={forcedDirection} onForceDirection={forceDirection} />
+      {auth.isAdmin && <AdminPanel isOpen={adminOpen} onClose={() => setAdminOpen(false)} forcedDirection={forcedDirection} onForceDirection={forceDirection} />}
       <AuthModal isOpen={auth.showAuthModal} onClose={() => auth.setShowAuthModal(false)} onLogin={auth.login} onRegister={auth.register} />
     </div>
   );
