@@ -30,18 +30,30 @@ export default function WithdrawalPage({ balance, isDemo, requireAuth, userId, u
   const [tdsPercent, setTdsPercent] = useState(5);
   const [usdtPrice, setUsdtPrice] = useState(93.5);
   const [trxPrice, setTrxPrice] = useState(0.27);
+  const [enabledMethods, setEnabledMethods] = useState({ usdt: true, trx: true, inr: true });
 
   useEffect(() => {
     const fetchSettings = async () => {
-      const { data } = await (supabase as any).from('admin_settings').select('tds_percentage, usdt_price, trx_price').eq('id', 1).single();
+      const { data } = await (supabase as any).from('admin_settings').select('tds_percentage, usdt_price, trx_price, withdraw_usdt_enabled, withdraw_trx_enabled, withdraw_inr_enabled').eq('id', 1).single();
       if (data) {
         setTdsPercent(Number(data.tds_percentage) || 5);
         setUsdtPrice(Number(data.usdt_price) || 93.5);
         setTrxPrice(Number(data.trx_price) || 0.27);
+        setEnabledMethods({
+          usdt: data.withdraw_usdt_enabled ?? true,
+          trx: data.withdraw_trx_enabled ?? true,
+          inr: data.withdraw_inr_enabled ?? true,
+        });
       }
     };
     fetchSettings();
   }, []);
+
+  const availableMethods = METHODS.filter(m => 
+    (m.id === 'USDT' && enabledMethods.usdt) ||
+    (m.id === 'TRX' && enabledMethods.trx) ||
+    (m.id === 'INR' && enabledMethods.inr)
+  );
 
   const selectedMethod = METHODS.find(m => m.id === method)!;
   const numAmount = parseFloat(amount) || 0;
