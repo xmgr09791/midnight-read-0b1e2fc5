@@ -33,11 +33,13 @@ export type Database = {
           telegram_group: string
           telegram_support: string
           trx_address: string
+          trx_price: number
           updated_at: string
           upi_id: string
           upi_qr_url: string
           usdt_address: string
           usdt_network: string
+          usdt_price: number
         }
         Insert: {
           apk_url?: string
@@ -57,11 +59,13 @@ export type Database = {
           telegram_group?: string
           telegram_support?: string
           trx_address?: string
+          trx_price?: number
           updated_at?: string
           upi_id?: string
           upi_qr_url?: string
           usdt_address?: string
           usdt_network?: string
+          usdt_price?: number
         }
         Update: {
           apk_url?: string
@@ -81,11 +85,13 @@ export type Database = {
           telegram_group?: string
           telegram_support?: string
           trx_address?: string
+          trx_price?: number
           updated_at?: string
           upi_id?: string
           upi_qr_url?: string
           usdt_address?: string
           usdt_network?: string
+          usdt_price?: number
         }
         Relationships: []
       }
