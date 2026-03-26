@@ -72,7 +72,7 @@ export default function WithdrawalPage({ balance, isDemo, requireAuth, userId, u
       'withdrawal',
       userEmail,
       userName,
-      `Amount: $${numAmount.toFixed(2)} | Method: ${method} | Address: ${walletAddress}`
+      `Amount: $${numAmount.toFixed(2)} | TDS (${tdsPercent}%): $${tdsAmount.toFixed(2)} | Net: $${netAmount.toFixed(2)} | Method: ${method} | Address: ${walletAddress}`
     );
 
     toast({ title: 'Withdrawal Requested', description: 'Your request is pending admin approval.' });
