@@ -1,6 +1,7 @@
 import { useState } from 'react';
-import { X, Mail, Lock, User, Eye, EyeOff, TrendingUp, Loader2 } from 'lucide-react';
+import { X, Mail, Lock, User, Eye, EyeOff, TrendingUp, Loader2, CheckSquare, Square } from 'lucide-react';
 import { lovable } from '@/integrations/lovable/index';
+import { useNavigate } from 'react-router-dom';
 
 interface AuthModalProps {
   isOpen: boolean;
@@ -16,6 +17,8 @@ export function AuthModal({ isOpen, onClose, onLogin, onRegister }: AuthModalPro
   const [password, setPassword] = useState('');
   const [showPass, setShowPass] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [agreed, setAgreed] = useState(false);
+  const navigate = useNavigate();
 
   if (!isOpen) return null;
 
