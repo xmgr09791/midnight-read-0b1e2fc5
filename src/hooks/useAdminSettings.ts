@@ -26,6 +26,16 @@ export interface AdminSettings {
   usdt_price: number;
   trx_price: number;
   tds_percentage: number;
+  deposit_upi_enabled: boolean;
+  deposit_bank_enabled: boolean;
+  deposit_usdt_enabled: boolean;
+  deposit_trx_enabled: boolean;
+  withdraw_usdt_enabled: boolean;
+  withdraw_trx_enabled: boolean;
+  withdraw_inr_enabled: boolean;
+  registration_enabled: boolean;
+  trading_enabled: boolean;
+  demo_enabled: boolean;
 }
 
 const DEFAULT_SETTINGS: AdminSettings = {
