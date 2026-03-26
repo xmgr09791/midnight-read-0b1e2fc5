@@ -14,6 +14,9 @@ export function Footer() {
           <Link to="/privacy" className="text-[11px] text-muted-foreground hover:text-foreground transition-colors">
             Privacy Policy
           </Link>
+          <Link to="/refund" className="text-[11px] text-muted-foreground hover:text-foreground transition-colors">
+            Refund Policy
+          </Link>
           <Link to="/user-guide" className="text-[11px] text-muted-foreground hover:text-foreground transition-colors">
             User Guide
           </Link>
