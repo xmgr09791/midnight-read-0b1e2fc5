@@ -268,11 +268,19 @@ export default function DepositPage({ requireAuth, onDeposit, userId, userName, 
               </div>
 
               {amount && parseFloat(amount) > 0 && (
-                <div className="glass-card rounded-lg p-3 flex items-center justify-between animate-fade-in">
-                  <span className="text-[10px] text-muted-foreground uppercase">You Receive</span>
-                  <span className="font-mono font-bold text-foreground text-sm">
-                    ≈ {withdrawMethod === 'usdt' ? parseFloat(amount).toFixed(2) + ' USDT' : (parseFloat(amount) / rates.TRX).toFixed(2) + ' TRX'}
-                  </span>
+                <div className="glass-card rounded-lg p-3 space-y-1.5 animate-fade-in">
+                  <div className="flex items-center justify-between">
+                    <span className="text-[10px] text-muted-foreground uppercase">You Receive</span>
+                    <span className="font-mono font-bold text-foreground text-sm">
+                      ≈ {usdToCrypto(parseFloat(amount), withdrawMethod)}
+                    </span>
+                  </div>
+                  <div className="flex items-center justify-between">
+                    <span className="text-[10px] text-muted-foreground uppercase">INR Value</span>
+                    <span className="font-mono text-xs text-muted-foreground">
+                      ≈ ₹{(parseFloat(amount) * usdtPriceInr).toFixed(2)}
+                    </span>
+                  </div>
                 </div>
               )}
 
