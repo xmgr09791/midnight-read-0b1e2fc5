@@ -131,6 +131,7 @@ const Index = () => {
           <Route path="/terms" element={<PageWithFooter><TermsPage /></PageWithFooter>} />
           <Route path="/privacy" element={<PageWithFooter><PrivacyPage /></PageWithFooter>} />
           <Route path="/guide" element={<PageWithFooter><UserGuidePage /></PageWithFooter>} />
+          <Route path="/refund" element={<PageWithFooter><RefundPage /></PageWithFooter>} />
           
           {/* Admin routes */}
           <Route path="/admin" element={<AdminLayout><AdminOverviewPage /></AdminLayout>} />
