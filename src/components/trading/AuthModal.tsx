@@ -18,6 +18,7 @@ export function AuthModal({ isOpen, onClose, onLogin, onRegister }: AuthModalPro
   const [showPass, setShowPass] = useState(false);
   const [loading, setLoading] = useState(false);
   const [agreed, setAgreed] = useState(false);
+  const [ageConfirmed, setAgeConfirmed] = useState(false);
   const navigate = useNavigate();
 
   if (!isOpen) return null;
@@ -98,26 +99,32 @@ export function AuthModal({ isOpen, onClose, onLogin, onRegister }: AuthModalPro
           </div>
 
           {mode === 'register' && (
-            <label className="flex items-start gap-2.5 cursor-pointer py-1">
-              <button type="button" onClick={() => setAgreed(!agreed)} className="mt-0.5 shrink-0">
-                {agreed ? (
-                  <CheckSquare size={18} className="text-primary" />
-                ) : (
-                  <Square size={18} className="text-muted-foreground" />
-                )}
-              </button>
-              <span className="text-[11px] text-muted-foreground leading-relaxed">
-                I agree to the{' '}
-                <button type="button" onClick={() => { onClose(); navigate('/terms'); }} className="text-primary font-semibold hover:underline">Terms & Conditions</button>
-                {' '}and{' '}
-                <button type="button" onClick={() => { onClose(); navigate('/privacy'); }} className="text-primary font-semibold hover:underline">Privacy Policy</button>
-              </span>
-            </label>
+            <>
+              <label className="flex items-start gap-2.5 cursor-pointer py-1">
+                <button type="button" onClick={() => setAgeConfirmed(!ageConfirmed)} className="mt-0.5 shrink-0">
+                  {ageConfirmed ? <CheckSquare size={18} className="text-primary" /> : <Square size={18} className="text-muted-foreground" />}
+                </button>
+                <span className="text-[11px] text-muted-foreground leading-relaxed">
+                  I confirm that I am <strong className="text-foreground">18 years or older</strong>
+                </span>
+              </label>
+              <label className="flex items-start gap-2.5 cursor-pointer py-1">
+                <button type="button" onClick={() => setAgreed(!agreed)} className="mt-0.5 shrink-0">
+                  {agreed ? <CheckSquare size={18} className="text-primary" /> : <Square size={18} className="text-muted-foreground" />}
+                </button>
+                <span className="text-[11px] text-muted-foreground leading-relaxed">
+                  I agree to the{' '}
+                  <button type="button" onClick={() => { onClose(); navigate('/terms'); }} className="text-primary font-semibold hover:underline">Terms & Conditions</button>
+                  {' '}and{' '}
+                  <button type="button" onClick={() => { onClose(); navigate('/privacy'); }} className="text-primary font-semibold hover:underline">Privacy Policy</button>
+                </span>
+              </label>
+            </>
           )}
 
           <button
             type="submit"
-            disabled={loading || (mode === 'register' && !agreed)}
+            disabled={loading || (mode === 'register' && (!agreed || !ageConfirmed))}
             className="w-full h-12 rounded-xl gradient-green-btn text-primary-foreground font-bold text-sm glow-green hover:brightness-110 transition-all disabled:opacity-60 flex items-center justify-center gap-2"
           >
             {loading && <Loader2 size={16} className="animate-spin" />}
@@ -157,7 +164,7 @@ export function AuthModal({ isOpen, onClose, onLogin, onRegister }: AuthModalPro
 
         <div className="mt-4 text-center">
           <button
-            onClick={() => { setMode(mode === 'login' ? 'register' : 'login'); setName(''); setAgreed(false); }}
+            onClick={() => { setMode(mode === 'login' ? 'register' : 'login'); setName(''); setAgreed(false); setAgeConfirmed(false); }}
             className="text-xs text-muted-foreground hover:text-primary transition-colors"
           >
             {mode === 'login' ? "Don't have an account? " : 'Already have an account? '}
