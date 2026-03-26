@@ -316,10 +316,10 @@ export default function DepositPage({ requireAuth, onDeposit, userId, userName, 
         )}
 
         <div className="mt-6 glass-card rounded-xl p-3">
-          <p className="text-[9px] text-muted-foreground uppercase tracking-wider mb-2 text-center">Live Market Rates</p>
+          <p className="text-[9px] text-muted-foreground uppercase tracking-wider mb-2 text-center">Platform Rates (Set by Admin)</p>
           <div className="flex justify-center gap-4 text-[11px] font-mono">
-            <span className="text-muted-foreground">1 USD = <span className="text-foreground font-semibold">₹{inrRate}</span></span>
-            <span className="text-muted-foreground">TRX = <span className="text-foreground font-semibold">${rates.TRX.toFixed(4)}</span></span>
+            <span className="text-muted-foreground">1 USDT = <span className="text-foreground font-semibold">₹{usdtPriceInr}</span></span>
+            <span className="text-muted-foreground">1 TRX = <span className="text-foreground font-semibold">₹{trxPriceInr}</span></span>
           </div>
         </div>
       </div>
