@@ -125,7 +125,7 @@ const Index = () => {
           <Route path="/withdrawal" element={<PageWithFooter><WithdrawalPage balance={displayBalance} isDemo={isDemo} requireAuth={auth.requireAuth} userId={auth.user?.id} userName={auth.user?.name} userEmail={auth.user?.email} /></PageWithFooter>} />
           <Route path="/referral" element={<PageWithFooter><ReferralPage /></PageWithFooter>} />
           <Route path="/profile" element={
-            <PageWithFooter><ProfilePage user={auth.user} isLoggedIn={auth.isLoggedIn} isDemo={isDemo} balance={displayBalance} realBalance={realBalance} demoBalance={balance} tradeHistory={tradeHistory} onLogout={auth.logout} onLoginClick={() => auth.setShowAuthModal(true)} isAdmin={auth.isAdmin} apkUrl={adminSettings.settings.apk_url} /></PageWithFooter>
+            <PageWithFooter><ProfilePage user={auth.user} isLoggedIn={auth.isLoggedIn} isDemo={isDemo} balance={displayBalance} realBalance={realBalance} demoBalance={balance} tradeHistory={tradeHistory} onLogout={auth.logout} onLoginClick={() => auth.setShowAuthModal(true)} isAdmin={auth.isAdmin} apkUrl={adminSettings.settings.apk_url} onAvatarUpdate={(url) => { if (auth.user) { auth.user.avatar_url = url; } }} /></PageWithFooter>
           } />
           <Route path="/support" element={<PageWithFooter><SupportPage telegramSupport={adminSettings.settings.telegram_support} emailSupport={adminSettings.settings.email_support} /></PageWithFooter>} />
           <Route path="/join" element={<PageWithFooter><JoinUsPage telegramChannel={adminSettings.settings.telegram_channel} telegramGroup={adminSettings.settings.telegram_group} /></PageWithFooter>} />

@@ -1,13 +1,14 @@
-import { ArrowLeft, User, Mail, Calendar, TrendingUp, TrendingDown, Wallet, LogOut, Shield, Lock, Download, Eye, EyeOff, FileText, BookOpen } from 'lucide-react';
-import { useState } from 'react';
+import { ArrowLeft, User, Mail, Calendar, TrendingUp, TrendingDown, Wallet, LogOut, Shield, Lock, Download, Eye, EyeOff, FileText, BookOpen, Camera } from 'lucide-react';
+import { useState, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from '@/hooks/use-toast';
 import { sendNotification } from '@/lib/notifications';
 import type { Trade } from '@/hooks/useTradingState';
+import defaultAvatar from '@/assets/default-avatar.png';
 
 interface ProfilePageProps {
-  user?: { id: string; name: string; email: string } | null;
+  user?: { id: string; name: string; email: string; avatar_url?: string | null } | null;
   isLoggedIn: boolean;
   isDemo: boolean;
   balance: number;
@@ -18,20 +19,75 @@ interface ProfilePageProps {
   onLoginClick: () => void;
   isAdmin?: boolean;
   apkUrl?: string;
+  onAvatarUpdate?: (url: string) => void;
 }
 
-export default function ProfilePage({ user, isLoggedIn, isDemo, balance, realBalance, demoBalance, tradeHistory, onLogout, onLoginClick, isAdmin, apkUrl }: ProfilePageProps) {
+export default function ProfilePage({ user, isLoggedIn, isDemo, balance, realBalance, demoBalance, tradeHistory, onLogout, onLoginClick, isAdmin, apkUrl, onAvatarUpdate }: ProfilePageProps) {
   const navigate = useNavigate();
   const [showPasswordChange, setShowPasswordChange] = useState(false);
   const [newPassword, setNewPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
   const [showPass, setShowPass] = useState(false);
   const [changingPassword, setChangingPassword] = useState(false);
+  const [uploading, setUploading] = useState(false);
+  const fileInputRef = useRef<HTMLInputElement>(null);
 
   const wins = tradeHistory.filter(t => t.status === 'won').length;
   const losses = tradeHistory.filter(t => t.status === 'lost').length;
   const totalProfit = tradeHistory.reduce((s, t) => s + (t.profit || 0), 0);
   const winRate = tradeHistory.length > 0 ? ((wins / tradeHistory.length) * 100).toFixed(1) : '0';
+
+  const avatarUrl = user?.avatar_url || defaultAvatar;
+
+  const handleAvatarUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file || !user?.id) return;
+
+    if (!file.type.startsWith('image/')) {
+      toast({ title: 'Error', description: 'Please select an image file', variant: 'destructive' });
+      return;
+    }
+    if (file.size > 2 * 1024 * 1024) {
+      toast({ title: 'Error', description: 'Image must be less than 2MB', variant: 'destructive' });
+      return;
+    }
+
+    setUploading(true);
+    try {
+      const ext = file.name.split('.').pop()?.toLowerCase() || 'jpg';
+      const filePath = `${user.id}/avatar.${ext}`;
+
+      // Remove old avatar if exists
+      await supabase.storage.from('avatars').remove([filePath]);
+
+      const { error: uploadError } = await supabase.storage
+        .from('avatars')
+        .upload(filePath, file, { upsert: true, contentType: file.type });
+
+      if (uploadError) throw uploadError;
+
+      const { data: urlData } = supabase.storage
+        .from('avatars')
+        .getPublicUrl(filePath);
+
+      const publicUrl = `${urlData.publicUrl}?t=${Date.now()}`;
+
+      const { error: updateError } = await supabase
+        .from('profiles')
+        .update({ avatar_url: publicUrl } as any)
+        .eq('id', user.id);
+
+      if (updateError) throw updateError;
+
+      onAvatarUpdate?.(publicUrl);
+      toast({ title: 'Success', description: 'Profile picture updated!' });
+    } catch (err: any) {
+      toast({ title: 'Upload Failed', description: err.message || 'Could not upload image', variant: 'destructive' });
+    } finally {
+      setUploading(false);
+      if (fileInputRef.current) fileInputRef.current.value = '';
+    }
+  };
 
   const handlePasswordChange = async () => {
     if (newPassword.length < 6) {
@@ -86,8 +142,34 @@ export default function ProfilePage({ user, isLoggedIn, isDemo, balance, realBal
         {/* User card */}
         <div className="glass-card rounded-2xl p-5">
           <div className="flex items-center gap-4">
-            <div className="w-16 h-16 rounded-2xl bg-primary/15 flex items-center justify-center">
-              <User size={28} className="text-primary" />
+            {/* Avatar with upload */}
+            <div className="relative group">
+              <img
+                src={avatarUrl}
+                alt="Profile"
+                className="w-16 h-16 rounded-2xl object-cover bg-secondary"
+                width={64}
+                height={64}
+                onError={(e) => { (e.target as HTMLImageElement).src = defaultAvatar; }}
+              />
+              <button
+                onClick={() => fileInputRef.current?.click()}
+                disabled={uploading}
+                className="absolute inset-0 rounded-2xl bg-black/50 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer"
+              >
+                {uploading ? (
+                  <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin" />
+                ) : (
+                  <Camera size={20} className="text-white" />
+                )}
+              </button>
+              <input
+                ref={fileInputRef}
+                type="file"
+                accept="image/jpeg,image/png,image/webp"
+                onChange={handleAvatarUpload}
+                className="hidden"
+              />
             </div>
             <div className="flex-1">
               <div className="flex items-center gap-2">

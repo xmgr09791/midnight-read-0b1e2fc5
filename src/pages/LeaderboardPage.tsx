@@ -1,5 +1,6 @@
-import { Trophy, TrendingUp, TrendingDown, Medal } from 'lucide-react';
+import { Trophy, TrendingUp, Medal } from 'lucide-react';
 import { useState, useEffect } from 'react';
+import defaultAvatar from '@/assets/default-avatar.png';
 
 interface LeaderEntry {
   rank: number;
@@ -7,8 +8,18 @@ interface LeaderEntry {
   profit: number;
   trades: number;
   winRate: number;
-  avatar: string;
 }
+
+const AVATAR_STYLES = [
+  'adventurer', 'adventurer-neutral', 'avataaars', 'big-ears', 'big-smile',
+  'bottts', 'croodles', 'fun-emoji', 'icons', 'identicon',
+  'lorelei', 'micah', 'miniavs', 'open-peeps', 'personas',
+];
+
+const getRandomAvatarUrl = (seed: string) => {
+  const style = AVATAR_STYLES[Math.abs(seed.charCodeAt(0) + seed.charCodeAt(1)) % AVATAR_STYLES.length];
+  return `https://api.dicebear.com/9.x/${style}/svg?seed=${encodeURIComponent(seed)}`;
+};
 
 const generateLeaderboard = (): LeaderEntry[] => {
   const names = [
@@ -23,7 +34,6 @@ const generateLeaderboard = (): LeaderEntry[] => {
     profit: Math.round((15000 - i * 800 + Math.random() * 500) * 100) / 100,
     trades: Math.floor(30 + Math.random() * 70),
     winRate: Math.round((85 - i * 2.5 + Math.random() * 5) * 10) / 10,
-    avatar: `${name.slice(0, 2).toUpperCase()}`,
   }));
 };
 
@@ -65,9 +75,15 @@ export default function LeaderboardPage() {
                 {entry.rank <= 3 ? <Medal size={18} className="mx-auto" /> : `#${entry.rank}`}
               </div>
 
-              <div className="w-9 h-9 rounded-lg bg-secondary flex items-center justify-center text-xs font-bold text-foreground">
-                {entry.avatar}
-              </div>
+              <img
+                src={getRandomAvatarUrl(entry.name)}
+                alt={entry.name}
+                className="w-9 h-9 rounded-lg bg-secondary object-cover"
+                loading="lazy"
+                width={36}
+                height={36}
+                onError={(e) => { (e.target as HTMLImageElement).src = defaultAvatar; }}
+              />
 
               <div className="flex-1 min-w-0">
                 <div className="font-semibold text-sm text-foreground truncate">{entry.name}</div>
