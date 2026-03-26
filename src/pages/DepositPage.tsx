@@ -327,11 +327,17 @@ export default function DepositPage({ requireAuth, onDeposit, userId, userName, 
           </div>
         )}
 
-        <div className="mt-6 glass-card rounded-xl p-3">
-          <p className="text-[9px] text-muted-foreground uppercase tracking-wider mb-2 text-center">Platform Rates (Set by Admin)</p>
-          <div className="flex justify-center gap-4 text-[11px] font-mono">
-            <span className="text-muted-foreground">1 USDT = <span className="text-foreground font-semibold">₹{usdtPriceInr}</span></span>
-            <span className="text-muted-foreground">1 TRX = <span className="text-foreground font-semibold">₹{trxPriceInr}</span></span>
+        <div className="mt-6 glass-card rounded-xl p-4">
+          <p className="text-[10px] text-muted-foreground uppercase tracking-wider mb-3 text-center font-semibold">Current Exchange Rates</p>
+          <div className="flex flex-col sm:flex-row justify-center gap-2 sm:gap-6">
+            <div className="flex items-center justify-center gap-2 py-1.5 px-3 rounded-lg bg-secondary/50">
+              <span className="text-xs text-muted-foreground">₮ USDT</span>
+              <span className="text-sm font-bold font-mono text-foreground">₹{usdtPriceInr}</span>
+            </div>
+            <div className="flex items-center justify-center gap-2 py-1.5 px-3 rounded-lg bg-secondary/50">
+              <span className="text-xs text-muted-foreground">◈ TRX</span>
+              <span className="text-sm font-bold font-mono text-foreground">₹{trxPriceInr}</span>
+            </div>
           </div>
         </div>
       </div>
