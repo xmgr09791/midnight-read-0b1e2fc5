@@ -95,11 +95,12 @@ export default function DepositPage({ requireAuth, onDeposit, userId, userName, 
     return (usdAmt / (trxPriceInr / usdtPriceInr)).toFixed(2) + ' TRX';
   };
 
-  const depositMethods = [
-    { id: 'inr' as const, label: 'INR (UPI)', icon: IndianRupee },
-    { id: 'usdt' as const, label: 'USDT', icon: Coins },
-    { id: 'trx' as const, label: 'TRX', icon: Zap },
+  const allDepositMethods = [
+    { id: 'inr' as const, label: 'INR (UPI)', icon: IndianRupee, enabled: settings.deposit_upi_enabled },
+    { id: 'usdt' as const, label: 'USDT', icon: Coins, enabled: settings.deposit_usdt_enabled },
+    { id: 'trx' as const, label: 'TRX', icon: Zap, enabled: settings.deposit_trx_enabled },
   ];
+  const depositMethods = allDepositMethods.filter(m => m.enabled);
 
   return (
     <div className="flex-1 overflow-y-auto p-4 md:p-6 pb-20 md:pb-6">
