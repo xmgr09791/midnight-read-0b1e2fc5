@@ -3,6 +3,7 @@ import { useNavigate, useLocation } from 'react-router-dom';
 
 interface TradingSidebarProps {
   onAdminOpen: () => void;
+  isAdmin?: boolean;
 }
 
 const navItems = [
@@ -17,7 +18,7 @@ const navItems = [
   { id: '/join', icon: Send, label: 'Join Us' },
 ];
 
-export function TradingSidebar({ onAdminOpen }: TradingSidebarProps) {
+export function TradingSidebar({ onAdminOpen, isAdmin }: TradingSidebarProps) {
   const navigate = useNavigate();
   const location = useLocation();
 
@@ -42,26 +43,28 @@ export function TradingSidebar({ onAdminOpen }: TradingSidebarProps) {
         </button>
       ))}
 
-      <div className="mt-auto space-y-1">
-        <button
-          onClick={() => navigate('/admin')}
-          className={`w-12 h-11 rounded-xl flex flex-col items-center justify-center gap-0.5 transition-all ${
-            location.pathname === '/admin'
-              ? 'bg-trading-gold/10 text-trading-gold'
-              : 'text-muted-foreground/30 hover:text-muted-foreground'
-          }`}
-        >
-          <Shield size={14} />
-          <span className="text-[7px] font-semibold">Admin</span>
-        </button>
-        <button
-          onClick={onAdminOpen}
-          className="w-12 h-11 rounded-xl flex flex-col items-center justify-center gap-0.5 text-muted-foreground/20 hover:text-muted-foreground transition-colors"
-        >
-          <Settings size={14} />
-          <span className="text-[7px] font-semibold">Config</span>
-        </button>
-      </div>
+      {isAdmin && (
+        <div className="mt-auto space-y-1">
+          <button
+            onClick={() => navigate('/admin')}
+            className={`w-12 h-11 rounded-xl flex flex-col items-center justify-center gap-0.5 transition-all ${
+              location.pathname.startsWith('/admin')
+                ? 'bg-trading-gold/10 text-trading-gold'
+                : 'text-muted-foreground/30 hover:text-muted-foreground'
+            }`}
+          >
+            <Shield size={14} />
+            <span className="text-[7px] font-semibold">Admin</span>
+          </button>
+          <button
+            onClick={onAdminOpen}
+            className="w-12 h-11 rounded-xl flex flex-col items-center justify-center gap-0.5 text-muted-foreground/20 hover:text-muted-foreground transition-colors"
+          >
+            <Settings size={14} />
+            <span className="text-[7px] font-semibold">Config</span>
+          </button>
+        </div>
+      )}
     </aside>
   );
 }
