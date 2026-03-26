@@ -110,6 +110,16 @@ export function useAdminSettings() {
         usdt_price: Number(data.usdt_price) || 93.5,
         trx_price: Number(data.trx_price) || 0.27,
         tds_percentage: Number(data.tds_percentage) ?? 5,
+        deposit_upi_enabled: data.deposit_upi_enabled ?? true,
+        deposit_bank_enabled: data.deposit_bank_enabled ?? true,
+        deposit_usdt_enabled: data.deposit_usdt_enabled ?? true,
+        deposit_trx_enabled: data.deposit_trx_enabled ?? true,
+        withdraw_usdt_enabled: data.withdraw_usdt_enabled ?? true,
+        withdraw_trx_enabled: data.withdraw_trx_enabled ?? true,
+        withdraw_inr_enabled: data.withdraw_inr_enabled ?? true,
+        registration_enabled: data.registration_enabled ?? true,
+        trading_enabled: data.trading_enabled ?? true,
+        demo_enabled: data.demo_enabled ?? true,
       });
     }
     setLoading(false);
