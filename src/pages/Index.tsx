@@ -114,22 +114,22 @@ const Index = () => {
               <ExecutionPanel investmentAmount={investmentAmount} onAmountChange={setInvestmentAmount} expiryTime={expiryTime} onExpiryChange={setExpiryTime} onTrade={handleTrade} balance={displayBalance} payout={selectedAsset.payout} />
             </div>
           } />
-          <Route path="/history" element={<HistoryPage tradeHistory={tradeHistory} />} />
-          <Route path="/transactions" element={<TransactionHistory transactions={financial.transactions} />} />
-          <Route path="/leaderboard" element={<LeaderboardPage />} />
+          <Route path="/history" element={<PageWithFooter><HistoryPage tradeHistory={tradeHistory} /></PageWithFooter>} />
+          <Route path="/transactions" element={<PageWithFooter><TransactionHistory transactions={financial.transactions} /></PageWithFooter>} />
+          <Route path="/leaderboard" element={<PageWithFooter><LeaderboardPage /></PageWithFooter>} />
           <Route path="/deposit" element={
-            <DepositPage requireAuth={auth.requireAuth} onDeposit={financial.addTransaction} userId={auth.user?.id} userName={auth.user?.name} userEmail={auth.user?.email} />
+            <PageWithFooter><DepositPage requireAuth={auth.requireAuth} onDeposit={financial.addTransaction} userId={auth.user?.id} userName={auth.user?.name} userEmail={auth.user?.email} /></PageWithFooter>
           } />
-          <Route path="/withdrawal" element={<WithdrawalPage balance={displayBalance} isDemo={isDemo} requireAuth={auth.requireAuth} userId={auth.user?.id} userName={auth.user?.name} userEmail={auth.user?.email} />} />
-          <Route path="/referral" element={<ReferralPage />} />
+          <Route path="/withdrawal" element={<PageWithFooter><WithdrawalPage balance={displayBalance} isDemo={isDemo} requireAuth={auth.requireAuth} userId={auth.user?.id} userName={auth.user?.name} userEmail={auth.user?.email} /></PageWithFooter>} />
+          <Route path="/referral" element={<PageWithFooter><ReferralPage /></PageWithFooter>} />
           <Route path="/profile" element={
-            <ProfilePage user={auth.user} isLoggedIn={auth.isLoggedIn} isDemo={isDemo} balance={displayBalance} realBalance={realBalance} demoBalance={balance} tradeHistory={tradeHistory} onLogout={auth.logout} onLoginClick={() => auth.setShowAuthModal(true)} isAdmin={auth.isAdmin} apkUrl={adminSettings.settings.apk_url} />
+            <PageWithFooter><ProfilePage user={auth.user} isLoggedIn={auth.isLoggedIn} isDemo={isDemo} balance={displayBalance} realBalance={realBalance} demoBalance={balance} tradeHistory={tradeHistory} onLogout={auth.logout} onLoginClick={() => auth.setShowAuthModal(true)} isAdmin={auth.isAdmin} apkUrl={adminSettings.settings.apk_url} /></PageWithFooter>
           } />
-          <Route path="/support" element={<SupportPage telegramSupport={adminSettings.settings.telegram_support} emailSupport={adminSettings.settings.email_support} />} />
-          <Route path="/join" element={<JoinUsPage telegramChannel={adminSettings.settings.telegram_channel} telegramGroup={adminSettings.settings.telegram_group} />} />
-          <Route path="/terms" element={<TermsPage />} />
-          <Route path="/privacy" element={<PrivacyPage />} />
-          <Route path="/guide" element={<UserGuidePage />} />
+          <Route path="/support" element={<PageWithFooter><SupportPage telegramSupport={adminSettings.settings.telegram_support} emailSupport={adminSettings.settings.email_support} /></PageWithFooter>} />
+          <Route path="/join" element={<PageWithFooter><JoinUsPage telegramChannel={adminSettings.settings.telegram_channel} telegramGroup={adminSettings.settings.telegram_group} /></PageWithFooter>} />
+          <Route path="/terms" element={<PageWithFooter><TermsPage /></PageWithFooter>} />
+          <Route path="/privacy" element={<PageWithFooter><PrivacyPage /></PageWithFooter>} />
+          <Route path="/guide" element={<PageWithFooter><UserGuidePage /></PageWithFooter>} />
           
           {/* Admin routes */}
           <Route path="/admin" element={<AdminLayout><AdminOverviewPage /></AdminLayout>} />
