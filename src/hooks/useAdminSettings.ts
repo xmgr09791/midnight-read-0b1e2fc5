@@ -51,6 +51,7 @@ const DEFAULT_SETTINGS: AdminSettings = {
   risk_level: 'medium',
   usdt_price: 93.5,
   trx_price: 0.27,
+  tds_percentage: 5,
 };
 
 export function useAdminSettings() {
