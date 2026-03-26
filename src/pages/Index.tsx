@@ -40,6 +40,7 @@ import AdminSettingsPage from '@/pages/admin/AdminSettingsPage';
 import TermsPage from '@/pages/TermsPage';
 import PrivacyPage from '@/pages/PrivacyPage';
 import UserGuidePage from '@/pages/UserGuidePage';
+import RefundPage from '@/pages/RefundPage';
 import { Footer } from '@/components/Footer';
 
 function PageWithFooter({ children }: { children: React.ReactNode }) {
