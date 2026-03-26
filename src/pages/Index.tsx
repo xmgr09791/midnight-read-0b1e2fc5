@@ -41,6 +41,7 @@ import TermsPage from '@/pages/TermsPage';
 import PrivacyPage from '@/pages/PrivacyPage';
 import UserGuidePage from '@/pages/UserGuidePage';
 import RefundPage from '@/pages/RefundPage';
+import AboutPage from '@/pages/AboutPage';
 import { Footer } from '@/components/Footer';
 
 function PageWithFooter({ children }: { children: React.ReactNode }) {
