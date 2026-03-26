@@ -254,18 +254,22 @@ export default function DepositPage({ requireAuth, onDeposit, userId, userName, 
         ) : (
           <div className="space-y-4">
             <div className="flex gap-2">
-              <button onClick={() => setWithdrawMethod('usdt')}
-                className={`flex-1 py-2.5 rounded-lg text-xs font-bold flex items-center justify-center gap-1.5 transition-all ${
-                  withdrawMethod === 'usdt' ? 'bg-primary/15 text-primary border border-primary/25' : 'bg-secondary text-muted-foreground'
-                }`}>
-                <Coins size={14} /> USDT (TRC20)
-              </button>
-              <button onClick={() => setWithdrawMethod('trx')}
-                className={`flex-1 py-2.5 rounded-lg text-xs font-bold flex items-center justify-center gap-1.5 transition-all ${
-                  withdrawMethod === 'trx' ? 'bg-primary/15 text-primary border border-primary/25' : 'bg-secondary text-muted-foreground'
-                }`}>
-                <Zap size={14} /> TRX
-              </button>
+              {settings.withdraw_usdt_enabled && (
+                <button onClick={() => setWithdrawMethod('usdt')}
+                  className={`flex-1 py-2.5 rounded-lg text-xs font-bold flex items-center justify-center gap-1.5 transition-all ${
+                    withdrawMethod === 'usdt' ? 'bg-primary/15 text-primary border border-primary/25' : 'bg-secondary text-muted-foreground'
+                  }`}>
+                  <Coins size={14} /> USDT (TRC20)
+                </button>
+              )}
+              {settings.withdraw_trx_enabled && (
+                <button onClick={() => setWithdrawMethod('trx')}
+                  className={`flex-1 py-2.5 rounded-lg text-xs font-bold flex items-center justify-center gap-1.5 transition-all ${
+                    withdrawMethod === 'trx' ? 'bg-primary/15 text-primary border border-primary/25' : 'bg-secondary text-muted-foreground'
+                  }`}>
+                  <Zap size={14} /> TRX
+                </button>
+              )}
             </div>
 
             <div className="glass-card rounded-xl p-5 space-y-3">
