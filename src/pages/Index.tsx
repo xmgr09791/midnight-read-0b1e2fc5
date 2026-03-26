@@ -40,6 +40,11 @@ import AdminSettingsPage from '@/pages/admin/AdminSettingsPage';
 import TermsPage from '@/pages/TermsPage';
 import PrivacyPage from '@/pages/PrivacyPage';
 import UserGuidePage from '@/pages/UserGuidePage';
+import { Footer } from '@/components/Footer';
+
+function PageWithFooter({ children }: { children: React.ReactNode }) {
+  return <div className="flex-1 flex flex-col overflow-y-auto">{children}<Footer /></div>;
+}
 
 const Index = () => {
   const [adminOpen, setAdminOpen] = useState(false);
