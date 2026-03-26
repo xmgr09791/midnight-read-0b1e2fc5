@@ -216,6 +216,22 @@ export default function ProfilePage({ user, isLoggedIn, isDemo, balance, realBal
           Download APK
         </button>
 
+        {/* Legal & Help Links */}
+        <div className="glass-card rounded-xl p-4 space-y-2">
+          <p className="text-[10px] font-semibold text-muted-foreground uppercase tracking-[0.15em] mb-2">Legal & Help</p>
+          {[
+            { path: '/guide', label: 'User Guide', icon: BookOpen, color: 'text-trading-gold' },
+            { path: '/terms', label: 'Terms & Conditions', icon: FileText, color: 'text-primary' },
+            { path: '/privacy', label: 'Privacy Policy', icon: Shield, color: 'text-trading-cyan' },
+          ].map(item => (
+            <button key={item.path} onClick={() => navigate(item.path)}
+              className="w-full flex items-center gap-3 py-2.5 px-3 rounded-lg hover:bg-secondary/50 transition-all text-left">
+              <item.icon size={16} className={item.color} />
+              <span className="text-sm font-semibold text-foreground">{item.label}</span>
+            </button>
+          ))}
+        </div>
+
         {/* Logout */}
         <button
           onClick={onLogout}
