@@ -25,6 +25,7 @@ export interface AdminSettings {
   risk_level: string;
   usdt_price: number;
   trx_price: number;
+  tds_percentage: number;
 }
 
 const DEFAULT_SETTINGS: AdminSettings = {
