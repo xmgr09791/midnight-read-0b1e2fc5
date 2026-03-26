@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { X, Mail, Lock, User, Eye, EyeOff, TrendingUp, Loader2 } from 'lucide-react';
+import { lovable } from '@/integrations/lovable/index';
 
 interface AuthModalProps {
   isOpen: boolean;
