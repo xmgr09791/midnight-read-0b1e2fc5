@@ -1,4 +1,4 @@
-import { ArrowLeft, User, Mail, Calendar, TrendingUp, TrendingDown, Wallet, LogOut, Shield, Lock, Download, Eye, EyeOff } from 'lucide-react';
+import { ArrowLeft, User, Mail, Calendar, TrendingUp, TrendingDown, Wallet, LogOut, Shield, Lock, Download, Eye, EyeOff, FileText, BookOpen } from 'lucide-react';
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { supabase } from '@/integrations/supabase/client';
