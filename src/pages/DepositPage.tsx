@@ -212,11 +212,19 @@ export default function DepositPage({ requireAuth, onDeposit, userId, userName, 
               </div>
 
               {amount && parseFloat(amount) > 0 && (
-                <div className="glass-card rounded-lg p-3 flex items-center justify-between animate-fade-in">
-                  <span className="text-[10px] text-muted-foreground uppercase">Trading Credits</span>
-                  <span className="font-mono font-bold text-trading-green text-sm">
-                    ≈ ${method === 'inr' ? inrToCredits : cryptoToCredits(amount, method)} USD
-                  </span>
+                <div className="glass-card rounded-lg p-3 space-y-1.5 animate-fade-in">
+                  <div className="flex items-center justify-between">
+                    <span className="text-[10px] text-muted-foreground uppercase">Trading Credits</span>
+                    <span className="font-mono font-bold text-trading-green text-sm">
+                      ≈ ${method === 'inr' ? inrToCredits : cryptoToCredits(amount, method)} USD
+                    </span>
+                  </div>
+                  <div className="flex items-center justify-between">
+                    <span className="text-[10px] text-muted-foreground uppercase">Rate Used</span>
+                    <span className="font-mono text-xs text-muted-foreground">
+                      {method === 'inr' ? `1 USD = ₹${usdtPriceInr}` : method === 'usdt' ? `1 USDT = ₹${usdtPriceInr}` : `1 TRX = ₹${trxPriceInr}`}
+                    </span>
+                  </div>
                 </div>
               )}
 
