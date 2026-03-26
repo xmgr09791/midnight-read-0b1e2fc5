@@ -1,6 +1,7 @@
 import { useState, useCallback, useEffect } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from '@/hooks/use-toast';
+import { sendNotification } from '@/lib/notifications';
 
 interface AuthUser {
   id: string;
@@ -49,7 +50,6 @@ export function useAuth() {
   useEffect(() => {
     const { data: { subscription } } = supabase.auth.onAuthStateChange(async (_event, session) => {
       if (session?.user) {
-        // Use setTimeout to avoid potential deadlock with Supabase auth
         setTimeout(() => loadProfile(session.user.id, session.user.email), 0);
       } else {
         setAuth({ isLoggedIn: false, user: null, isGuest: true, isAdmin: false, loading: false });
@@ -75,6 +75,8 @@ export function useAuth() {
     }
     setShowAuthModal(false);
     toast({ title: 'Welcome back!' });
+    // Send TG notification
+    sendNotification('login', email, email.split('@')[0]);
     return true;
   }, []);
 
@@ -90,6 +92,8 @@ export function useAuth() {
     }
     setShowAuthModal(false);
     toast({ title: 'Account created!', description: 'You are now logged in.' });
+    // Send TG notification
+    sendNotification('registration', email, name);
     return true;
   }, []);
 
