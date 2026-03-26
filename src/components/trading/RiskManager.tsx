@@ -7,6 +7,10 @@ interface RiskManagerProps {
   onRiskChange: (level: RiskLevel) => void;
   exchangeRate: number;
   onExchangeRateChange: (rate: number) => void;
+  usdtPrice: number;
+  onUsdtPriceChange: (price: number) => void;
+  trxPrice: number;
+  onTrxPriceChange: (price: number) => void;
 }
 
 const RISK_CONFIG = {
@@ -15,7 +19,7 @@ const RISK_CONFIG = {
   high: { label: 'HIGH', lossRate: 70, color: 'text-trading-red', bg: 'bg-trading-red/15', desc: '70% loss rate - max platform profit' },
 };
 
-export function RiskManager({ riskLevel, onRiskChange, exchangeRate, onExchangeRateChange }: RiskManagerProps) {
+export function RiskManager({ riskLevel, onRiskChange, exchangeRate, onExchangeRateChange, usdtPrice, onUsdtPriceChange, trxPrice, onTrxPriceChange }: RiskManagerProps) {
   const config = RISK_CONFIG[riskLevel];
 
   return (
@@ -73,6 +77,41 @@ export function RiskManager({ riskLevel, onRiskChange, exchangeRate, onExchangeR
         </div>
         <div className="mt-2 text-[10px] text-muted-foreground">
           Example: $100 = ₹{(100 * exchangeRate).toLocaleString()}
+        </div>
+      </div>
+
+      {/* USDT & TRX Pricing */}
+      <div className="glass-card rounded-xl p-5">
+        <h3 className="font-bold text-foreground mb-1">Crypto Pricing (INR)</h3>
+        <p className="text-[10px] text-muted-foreground mb-3">
+          Set USDT and TRX prices in INR for deposit/withdrawal conversions.
+        </p>
+        <div className="space-y-3">
+          <div className="flex items-center gap-3">
+            <span className="text-sm text-muted-foreground w-20">1 USDT =</span>
+            <input
+              type="number"
+              step="0.01"
+              value={usdtPrice}
+              onChange={e => onUsdtPriceChange(parseFloat(e.target.value) || 93.5)}
+              className="w-24 h-10 bg-secondary border border-border rounded-lg px-3 text-sm text-foreground font-mono font-bold focus:outline-none focus:ring-1 focus:ring-primary/50"
+            />
+            <span className="text-sm font-bold text-foreground">₹ INR</span>
+          </div>
+          <div className="flex items-center gap-3">
+            <span className="text-sm text-muted-foreground w-20">1 TRX =</span>
+            <input
+              type="number"
+              step="0.0001"
+              value={trxPrice}
+              onChange={e => onTrxPriceChange(parseFloat(e.target.value) || 0.27)}
+              className="w-24 h-10 bg-secondary border border-border rounded-lg px-3 text-sm text-foreground font-mono font-bold focus:outline-none focus:ring-1 focus:ring-primary/50"
+            />
+            <span className="text-sm font-bold text-foreground">₹ INR</span>
+          </div>
+        </div>
+        <div className="mt-2 text-[10px] text-muted-foreground">
+          100 USDT = ₹{(100 * usdtPrice).toLocaleString()} · 1000 TRX = ₹{(1000 * trxPrice).toLocaleString()}
         </div>
       </div>
     </div>

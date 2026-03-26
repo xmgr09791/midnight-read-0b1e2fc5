@@ -145,7 +145,7 @@ const Index = () => {
           } />
           <Route path="/admin/risk" element={
             <AdminLayout>
-              <AdminRiskPage riskLevel={adminSettings.settings.risk_level as any} onRiskChange={(l) => adminSettings.updateSettings({ risk_level: l })} exchangeRate={adminSettings.settings.exchange_rate} onExchangeRateChange={(r) => adminSettings.updateSettings({ exchange_rate: r })} />
+              <AdminRiskPage riskLevel={adminSettings.settings.risk_level as any} onRiskChange={(l) => adminSettings.updateSettings({ risk_level: l })} exchangeRate={adminSettings.settings.exchange_rate} onExchangeRateChange={(r) => adminSettings.updateSettings({ exchange_rate: r })} usdtPrice={adminSettings.settings.usdt_price} onUsdtPriceChange={(p) => adminSettings.updateSettings({ usdt_price: p })} trxPrice={adminSettings.settings.trx_price} onTrxPriceChange={(p) => adminSettings.updateSettings({ trx_price: p })} />
             </AdminLayout>
           } />
           <Route path="/admin/settings" element={
