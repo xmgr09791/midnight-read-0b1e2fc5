@@ -159,7 +159,7 @@ export default function DepositPage({ requireAuth, onDeposit, userId, userName, 
                     </button>
                   </div>
                   
-                  {settings.bank_name && (
+                  {settings.bank_name && settings.deposit_bank_enabled && (
                     <div className="mt-4 text-left glass-card rounded-lg p-3 space-y-1">
                       <p className="text-[10px] text-muted-foreground uppercase tracking-wider flex items-center gap-1"><Building2 size={10} /> Bank Transfer</p>
                       <p className="text-xs text-foreground"><span className="text-muted-foreground">Bank:</span> {settings.bank_name}</p>
