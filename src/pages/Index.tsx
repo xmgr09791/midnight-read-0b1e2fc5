@@ -122,7 +122,7 @@ const Index = () => {
       />
 
       <div className="flex-1 flex overflow-hidden">
-        <TradingSidebar onAdminOpen={() => setAdminOpen(true)} isAdmin={auth.isAdmin} />
+        <TradingSidebar onAdminOpen={() => setAdminOpen(true)} isAdmin={auth.isAdmin} logoUrl={adminSettings.settings.logo_url} siteName={adminSettings.settings.site_name} />
 
         <Routes>
           <Route path="/" element={
