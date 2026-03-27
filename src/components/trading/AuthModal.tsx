@@ -10,6 +10,8 @@ interface AuthModalProps {
   onRegister: (name: string, email: string, password: string) => Promise<boolean>;
   logoUrl?: string;
   siteName?: string;
+  googleLoginEnabled?: boolean;
+  appleLoginEnabled?: boolean;
 }
 
 export function AuthModal({ isOpen, onClose, onLogin, onRegister, logoUrl, siteName = 'TradePro' }: AuthModalProps) {
