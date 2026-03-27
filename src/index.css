@@ -214,6 +214,89 @@
   .gradient-red-btn {
     background: linear-gradient(135deg, hsl(345 100% 55%) 0%, hsl(345 80% 40%) 100%);
   }
+  /* 3D Icon wrapper styles */
+  .icon-3d {
+    @apply relative flex items-center justify-center rounded-xl transition-all duration-300;
+    background: linear-gradient(145deg, hsl(222 42% 14%), hsl(222 42% 8%));
+    box-shadow: 
+      4px 4px 10px hsl(222 67% 2% / 0.7),
+      -2px -2px 8px hsl(222 30% 18% / 0.4),
+      inset 0 1px 1px hsl(222 30% 22% / 0.3);
+  }
+
+  .icon-3d:hover {
+    transform: translateY(-2px) scale(1.08);
+    box-shadow: 
+      6px 8px 16px hsl(222 67% 2% / 0.8),
+      -2px -2px 10px hsl(222 30% 20% / 0.5),
+      inset 0 1px 2px hsl(222 30% 25% / 0.4),
+      0 0 20px hsl(var(--primary) / 0.15);
+  }
+
+  .icon-3d:active {
+    transform: translateY(1px) scale(0.96);
+    box-shadow: 
+      2px 2px 6px hsl(222 67% 2% / 0.6),
+      -1px -1px 4px hsl(222 30% 16% / 0.3),
+      inset 0 2px 4px hsl(222 67% 3% / 0.4);
+  }
+
+  .icon-3d-active {
+    background: linear-gradient(145deg, hsl(153 80% 20%), hsl(153 60% 12%));
+    box-shadow: 
+      4px 4px 10px hsl(222 67% 2% / 0.7),
+      -2px -2px 8px hsl(153 40% 20% / 0.3),
+      inset 0 1px 1px hsl(153 60% 30% / 0.4),
+      0 0 15px hsl(var(--primary) / 0.2);
+  }
+
+  .icon-3d-sm {
+    @apply w-9 h-9;
+  }
+
+  .icon-3d-md {
+    @apply w-11 h-11;
+  }
+
+  .icon-3d-lg {
+    @apply w-14 h-14;
+  }
+
+  /* Floating icon animation */
+  .icon-float {
+    animation: icon-float 3s ease-in-out infinite;
+  }
+
+  @keyframes icon-float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-3px); }
+  }
+
+  /* Icon glow pulse */
+  .icon-glow-green {
+    filter: drop-shadow(0 0 6px hsl(var(--trading-green) / 0.5));
+  }
+
+  .icon-glow-green:hover {
+    filter: drop-shadow(0 0 10px hsl(var(--trading-green) / 0.7));
+  }
+
+  .icon-glow-gold {
+    filter: drop-shadow(0 0 6px hsl(var(--trading-gold) / 0.5));
+  }
+
+  /* Mobile nav 3D icons */
+  .mobile-nav-icon {
+    @apply relative flex flex-col items-center justify-center transition-all duration-200;
+  }
+
+  .mobile-nav-icon:hover {
+    transform: scale(1.1);
+  }
+
+  .mobile-nav-icon:active {
+    transform: scale(0.92);
+  }
 }
 
 @keyframes scale-in {

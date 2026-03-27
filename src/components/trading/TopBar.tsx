@@ -106,7 +106,11 @@ export function TopBar({ selectedAsset, assets, onAssetChange, balance, isDemo, 
         <div className="relative">
           <button
             onClick={() => setShowAssets(!showAssets)}
-            className="flex items-center gap-1 md:gap-2 px-2 md:px-3 py-1.5 md:py-2 rounded-lg bg-secondary hover:bg-secondary/80 transition-all"
+            className="flex items-center gap-1 md:gap-2 px-2 md:px-3 py-1.5 md:py-2 rounded-xl transition-all duration-300 hover:translate-y-[-1px] active:translate-y-[1px]"
+            style={{
+              background: 'linear-gradient(145deg, hsl(222 42% 15%), hsl(222 42% 9%))',
+              boxShadow: '3px 3px 8px hsl(222 67% 2% / 0.6), -1px -1px 6px hsl(222 30% 18% / 0.3), inset 0 1px 1px hsl(222 30% 22% / 0.2)',
+            }}
           >
             <span className="font-bold text-xs md:text-sm text-foreground truncate max-w-[70px] md:max-w-none">{selectedAsset.symbol}</span>
             <span className="text-[9px] md:text-[10px] font-mono font-bold text-trading-green bg-trading-green/10 px-1 md:px-1.5 py-0.5 rounded">
@@ -123,7 +127,7 @@ export function TopBar({ selectedAsset, assets, onAssetChange, balance, isDemo, 
                   <button
                     key={asset.symbol}
                     onClick={() => { onAssetChange(asset); setShowAssets(false); }}
-                    className={`w-full flex items-center justify-between px-3 md:px-4 py-2.5 md:py-3 hover:bg-secondary/50 transition-colors ${
+                    className={`w-full flex items-center justify-between px-3 md:px-4 py-2.5 md:py-3 hover:bg-secondary/50 transition-all duration-200 hover:translate-x-1 ${
                       asset.symbol === selectedAsset.symbol ? 'bg-secondary' : ''
                     }`}
                   >
@@ -141,9 +145,14 @@ export function TopBar({ selectedAsset, assets, onAssetChange, balance, isDemo, 
 
         {/* Online users */}
         {onlineUsers > 0 && (
-          <div className="hidden sm:flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-secondary">
-            <div className="w-2 h-2 rounded-full bg-trading-green animate-pulse" />
-            <Users size={12} className="text-trading-green" />
+          <div className="hidden sm:flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl transition-all duration-300 hover:translate-y-[-1px]"
+            style={{
+              background: 'linear-gradient(145deg, hsl(222 42% 14%), hsl(222 42% 9%))',
+              boxShadow: '3px 3px 8px hsl(222 67% 2% / 0.5), -1px -1px 5px hsl(222 30% 16% / 0.3)',
+            }}
+          >
+            <div className="w-2 h-2 rounded-full bg-trading-green animate-pulse glow-dot" />
+            <Users size={12} className="text-trading-green icon-glow-green" />
             <span className="text-[10px] md:text-xs font-bold text-trading-green font-mono">
               {onlineUsers.toLocaleString()}
             </span>
@@ -156,7 +165,11 @@ export function TopBar({ selectedAsset, assets, onAssetChange, balance, isDemo, 
         {/* Account Toggle */}
         <button
           onClick={onToggleDemo}
-          className="flex items-center gap-1 md:gap-2 px-2 md:px-3 py-1.5 md:py-2 rounded-lg bg-secondary hover:bg-secondary/80 transition-all"
+          className="flex items-center gap-1 md:gap-2 px-2 md:px-3 py-1.5 md:py-2 rounded-xl transition-all duration-300 hover:translate-y-[-1px] active:translate-y-[1px]"
+          style={{
+            background: 'linear-gradient(145deg, hsl(222 42% 15%), hsl(222 42% 9%))',
+            boxShadow: '3px 3px 8px hsl(222 67% 2% / 0.6), -1px -1px 5px hsl(222 30% 16% / 0.3)',
+          }}
         >
           <div className={`w-1.5 h-1.5 md:w-2 md:h-2 rounded-full ${isDemo ? 'bg-accent' : 'bg-trading-green glow-dot'}`} />
           <span className={`text-[10px] md:text-xs font-bold ${isDemo ? 'text-accent' : 'text-trading-green'}`}>
@@ -165,8 +178,13 @@ export function TopBar({ selectedAsset, assets, onAssetChange, balance, isDemo, 
         </button>
 
         {/* Balance */}
-        <div className="flex items-center gap-1 md:gap-2 px-2 md:px-3 py-1.5 md:py-2 rounded-lg bg-secondary">
-          <Wallet size={12} className="text-primary md:w-[14px] md:h-[14px]" />
+        <div className="flex items-center gap-1 md:gap-2 px-2 md:px-3 py-1.5 md:py-2 rounded-xl transition-all duration-300"
+          style={{
+            background: 'linear-gradient(145deg, hsl(222 42% 14%), hsl(222 42% 9%))',
+            boxShadow: '3px 3px 8px hsl(222 67% 2% / 0.5), -1px -1px 5px hsl(222 30% 16% / 0.3), inset 0 1px 1px hsl(222 30% 20% / 0.2)',
+          }}
+        >
+          <Wallet size={12} className="text-primary icon-glow-green md:w-[14px] md:h-[14px]" />
           <span className="font-mono font-bold text-[11px] md:text-sm text-foreground">
             ${balance.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
           </span>
@@ -175,14 +193,22 @@ export function TopBar({ selectedAsset, assets, onAssetChange, balance, isDemo, 
         {/* Deposit & Withdrawal */}
         <button
           onClick={() => navigate('/deposit')}
-          className="px-2.5 md:px-4 py-1.5 md:py-2 rounded-lg bg-primary text-primary-foreground font-bold text-[10px] md:text-sm glow-green hover:brightness-110 transition-all flex items-center gap-1"
+          className="px-2.5 md:px-4 py-1.5 md:py-2 rounded-xl text-primary-foreground font-bold text-[10px] md:text-sm transition-all duration-300 hover:translate-y-[-2px] hover:brightness-110 active:translate-y-[1px] flex items-center gap-1"
+          style={{
+            background: 'linear-gradient(145deg, hsl(153 100% 50%), hsl(153 80% 38%))',
+            boxShadow: '3px 3px 10px hsl(222 67% 2% / 0.7), -1px -1px 6px hsl(153 40% 25% / 0.3), 0 0 15px hsl(153 100% 50% / 0.25)',
+          }}
         >
           <Plus size={12} strokeWidth={3} />
           <span className="hidden sm:inline">Deposit</span>
         </button>
         <button
           onClick={() => navigate('/withdrawal')}
-          className="px-2.5 md:px-4 py-1.5 md:py-2 rounded-lg bg-trading-red text-white font-bold text-[10px] md:text-sm hover:brightness-110 transition-all flex items-center gap-1"
+          className="px-2.5 md:px-4 py-1.5 md:py-2 rounded-xl text-white font-bold text-[10px] md:text-sm transition-all duration-300 hover:translate-y-[-2px] hover:brightness-110 active:translate-y-[1px] flex items-center gap-1"
+          style={{
+            background: 'linear-gradient(145deg, hsl(345 100% 58%), hsl(345 80% 42%))',
+            boxShadow: '3px 3px 10px hsl(222 67% 2% / 0.7), -1px -1px 6px hsl(345 40% 25% / 0.2), 0 0 12px hsl(345 100% 60% / 0.2)',
+          }}
         >
           <span className="hidden sm:inline">Withdrawal</span>
           <span className="sm:hidden text-[10px]">W</span>
@@ -191,20 +217,29 @@ export function TopBar({ selectedAsset, assets, onAssetChange, balance, isDemo, 
         {/* Auth */}
         {isLoggedIn ? (
           <div className="hidden md:flex items-center gap-2">
-            <div className="flex items-center gap-1.5 px-2 py-1.5 rounded-lg bg-secondary">
-              <User size={12} className="text-primary" />
+            <div className="flex items-center gap-1.5 px-2 py-1.5 rounded-xl transition-all duration-300 hover:translate-y-[-1px]"
+              style={{
+                background: 'linear-gradient(145deg, hsl(222 42% 14%), hsl(222 42% 9%))',
+                boxShadow: '3px 3px 8px hsl(222 67% 2% / 0.5), -1px -1px 5px hsl(222 30% 16% / 0.3)',
+              }}
+            >
+              <User size={12} className="text-primary icon-glow-green" />
               <span className="text-[10px] font-bold text-foreground">{userName}</span>
             </div>
-            <button onClick={onLogout} className="p-2 rounded-lg text-muted-foreground hover:text-foreground hover:bg-secondary transition-all">
-              <LogOut size={14} />
+            <button onClick={onLogout} className="icon-3d w-8 h-8 flex items-center justify-center">
+              <LogOut size={14} className="text-muted-foreground" />
             </button>
           </div>
         ) : (
           <button
             onClick={onLoginClick}
-            className="hidden md:flex items-center gap-1.5 px-3 py-2 rounded-lg bg-secondary text-foreground text-xs font-bold hover:bg-secondary/80 transition-all"
+            className="hidden md:flex items-center gap-1.5 px-3 py-2 rounded-xl text-foreground text-xs font-bold transition-all duration-300 hover:translate-y-[-2px] active:translate-y-[1px]"
+            style={{
+              background: 'linear-gradient(145deg, hsl(222 42% 15%), hsl(222 42% 9%))',
+              boxShadow: '3px 3px 8px hsl(222 67% 2% / 0.6), -1px -1px 5px hsl(222 30% 16% / 0.3)',
+            }}
           >
-            <LogIn size={13} />
+            <LogIn size={13} className="icon-glow-green text-primary" />
             Login
           </button>
         )}
