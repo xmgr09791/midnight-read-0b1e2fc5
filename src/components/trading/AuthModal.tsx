@@ -14,7 +14,7 @@ interface AuthModalProps {
   appleLoginEnabled?: boolean;
 }
 
-export function AuthModal({ isOpen, onClose, onLogin, onRegister, logoUrl, siteName = 'TradePro' }: AuthModalProps) {
+export function AuthModal({ isOpen, onClose, onLogin, onRegister, logoUrl, siteName = 'TradePro', googleLoginEnabled = false, appleLoginEnabled = false }: AuthModalProps) {
   const [mode, setMode] = useState<'login' | 'register'>('login');
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
