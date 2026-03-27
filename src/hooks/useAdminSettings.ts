@@ -39,6 +39,8 @@ export interface AdminSettings {
   registration_enabled: boolean;
   trading_enabled: boolean;
   demo_enabled: boolean;
+  google_login_enabled: boolean;
+  apple_login_enabled: boolean;
 }
 
 const DEFAULT_SETTINGS: AdminSettings = {
