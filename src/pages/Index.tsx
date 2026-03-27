@@ -55,7 +55,25 @@ const Index = () => {
   const financial = useFinancialState(auth.user?.id, auth.isAdmin);
   const adminSettings = useAdminSettings();
 
-  const fetchBalance = useCallback(async () => {
+  // Dynamic branding: update document title and favicon
+  useEffect(() => {
+    const s = adminSettings.settings;
+    if (s.site_name) {
+      document.title = `${s.site_name} - Trading Platform`;
+    }
+    if (s.favicon_url) {
+      let link = document.querySelector("link[rel~='icon']") as HTMLLinkElement;
+      if (link) {
+        link.href = s.favicon_url;
+      } else {
+        link = document.createElement('link');
+        link.rel = 'icon';
+        link.href = s.favicon_url;
+        document.head.appendChild(link);
+      }
+    }
+  }, [adminSettings.settings.site_name, adminSettings.settings.favicon_url]);
+
     if (!auth.user?.id) return;
     const { data } = await supabase
       .from('profiles')
