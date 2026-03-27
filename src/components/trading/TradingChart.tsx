@@ -183,92 +183,118 @@ export function TradingChart({ priceHistory, currentPrice, direction, activeTrad
     if (!containerRef.current) return;
     containerRef.current.innerHTML = '';
 
-    const script = document.createElement('script');
-    script.src = 'https://s3.tradingview.com/tv.js';
-    script.async = true;
-    script.onload = () => {
-      if (!containerRef.current) return;
+    const createWidget = () => {
+      if (!containerRef.current || !(window as any).TradingView) return;
 
-      // @ts-ignore
-      widgetRef.current = new window.TradingView.widget({
-        container_id: containerRef.current.id,
-        autosize: true,
-        symbol: tvSymbol,
-        interval: timeframe,
-        timezone: 'Etc/UTC',
-        theme: 'dark',
-        style: chartStyle,
-        locale: 'en',
-        toolbar_bg: '#131722',
-        enable_publishing: false,
-        allow_symbol_change: false,
-        hide_top_toolbar: false,
-        hide_legend: false,
-        save_image: true,
-        hide_volume: false,
-        hide_side_toolbar: false,
-        backgroundColor: '#131722',
-        gridColor: 'rgba(42, 46, 57, 0.4)',
-        studies: [
-          'MASimple@tv-basicstudies',
-          'Volume@tv-basicstudies',
-        ],
-        drawings_access: { type: 'black', tools: [{ name: 'Regression Trend' }] },
-        overrides: {
-          'paneProperties.background': '#131722',
-          'paneProperties.backgroundType': 'solid',
-          'paneProperties.vertGridProperties.color': 'rgba(42, 46, 57, 0.3)',
-          'paneProperties.horzGridProperties.color': 'rgba(42, 46, 57, 0.3)',
-          'scalesProperties.textColor': '#787b86',
-          'scalesProperties.lineColor': 'rgba(42, 46, 57, 0.5)',
-          'scalesProperties.fontSize': 11,
-          'mainSeriesProperties.candleStyle.upColor': '#26a69a',
-          'mainSeriesProperties.candleStyle.downColor': '#ef5350',
-          'mainSeriesProperties.candleStyle.borderUpColor': '#26a69a',
-          'mainSeriesProperties.candleStyle.borderDownColor': '#ef5350',
-          'mainSeriesProperties.candleStyle.wickUpColor': '#26a69a',
-          'mainSeriesProperties.candleStyle.wickDownColor': '#ef5350',
-          'mainSeriesProperties.hollowCandleStyle.upColor': '#26a69a',
-          'mainSeriesProperties.hollowCandleStyle.downColor': '#ef5350',
-          'mainSeriesProperties.hollowCandleStyle.borderUpColor': '#26a69a',
-          'mainSeriesProperties.hollowCandleStyle.borderDownColor': '#ef5350',
-          'mainSeriesProperties.barStyle.upColor': '#26a69a',
-          'mainSeriesProperties.barStyle.downColor': '#ef5350',
-          'mainSeriesProperties.lineStyle.color': '#2962FF',
-          'mainSeriesProperties.lineStyle.linewidth': 2,
-          'mainSeriesProperties.areaStyle.color1': 'rgba(41, 98, 255, 0.28)',
-          'mainSeriesProperties.areaStyle.color2': 'rgba(41, 98, 255, 0.05)',
-          'mainSeriesProperties.areaStyle.linecolor': '#2962FF',
-          'mainSeriesProperties.areaStyle.linewidth': 2,
-          'mainSeriesProperties.haStyle.upColor': '#26a69a',
-          'mainSeriesProperties.haStyle.downColor': '#ef5350',
-          'mainSeriesProperties.haStyle.borderUpColor': '#26a69a',
-          'mainSeriesProperties.haStyle.borderDownColor': '#ef5350',
-          'mainSeriesProperties.haStyle.wickUpColor': '#26a69a',
-          'mainSeriesProperties.haStyle.wickDownColor': '#ef5350',
-          'mainSeriesProperties.priceLineColor': '#3d85c6',
-          'mainSeriesProperties.priceLineWidth': 1,
-          'mainSeriesProperties.crossHairProperties.color': '#758696',
-          'mainSeriesProperties.crossHairProperties.style': 2,
-        },
-        loading_screen: { backgroundColor: '#131722', foregroundColor: '#26a69a' },
-        disabled_features: [
-          'header_symbol_search',
-          'header_compare',
-          'display_market_status',
-          'volume_force_overlay',
-        ],
-        enabled_features: [
-          'use_localstorage_for_settings',
-          'side_toolbar_in_fullscreen_mode',
-          'header_in_fullscreen_mode',
-          'items_favoriting',
-          'save_chart_properties_to_local_storage',
-          'drawing_templates',
-        ],
-      });
+      try {
+        widgetRef.current = new (window as any).TradingView.widget({
+          container_id: containerRef.current.id,
+          autosize: true,
+          symbol: tvSymbol,
+          interval: timeframe,
+          timezone: 'Etc/UTC',
+          theme: 'dark',
+          style: chartStyle,
+          locale: 'en',
+          toolbar_bg: '#131722',
+          enable_publishing: false,
+          allow_symbol_change: false,
+          hide_top_toolbar: false,
+          hide_legend: false,
+          save_image: true,
+          hide_volume: false,
+          hide_side_toolbar: false,
+          backgroundColor: '#131722',
+          gridColor: 'rgba(42, 46, 57, 0.4)',
+          studies: [
+            'MASimple@tv-basicstudies',
+            'Volume@tv-basicstudies',
+          ],
+          drawings_access: { type: 'black', tools: [{ name: 'Regression Trend' }] },
+          overrides: {
+            'paneProperties.background': '#131722',
+            'paneProperties.backgroundType': 'solid',
+            'paneProperties.vertGridProperties.color': 'rgba(42, 46, 57, 0.3)',
+            'paneProperties.horzGridProperties.color': 'rgba(42, 46, 57, 0.3)',
+            'scalesProperties.textColor': '#787b86',
+            'scalesProperties.lineColor': 'rgba(42, 46, 57, 0.5)',
+            'scalesProperties.fontSize': 11,
+            'mainSeriesProperties.candleStyle.upColor': '#26a69a',
+            'mainSeriesProperties.candleStyle.downColor': '#ef5350',
+            'mainSeriesProperties.candleStyle.borderUpColor': '#26a69a',
+            'mainSeriesProperties.candleStyle.borderDownColor': '#ef5350',
+            'mainSeriesProperties.candleStyle.wickUpColor': '#26a69a',
+            'mainSeriesProperties.candleStyle.wickDownColor': '#ef5350',
+            'mainSeriesProperties.hollowCandleStyle.upColor': '#26a69a',
+            'mainSeriesProperties.hollowCandleStyle.downColor': '#ef5350',
+            'mainSeriesProperties.hollowCandleStyle.borderUpColor': '#26a69a',
+            'mainSeriesProperties.hollowCandleStyle.borderDownColor': '#ef5350',
+            'mainSeriesProperties.barStyle.upColor': '#26a69a',
+            'mainSeriesProperties.barStyle.downColor': '#ef5350',
+            'mainSeriesProperties.lineStyle.color': '#2962FF',
+            'mainSeriesProperties.lineStyle.linewidth': 2,
+            'mainSeriesProperties.areaStyle.color1': 'rgba(41, 98, 255, 0.28)',
+            'mainSeriesProperties.areaStyle.color2': 'rgba(41, 98, 255, 0.05)',
+            'mainSeriesProperties.areaStyle.linecolor': '#2962FF',
+            'mainSeriesProperties.areaStyle.linewidth': 2,
+            'mainSeriesProperties.haStyle.upColor': '#26a69a',
+            'mainSeriesProperties.haStyle.downColor': '#ef5350',
+            'mainSeriesProperties.haStyle.borderUpColor': '#26a69a',
+            'mainSeriesProperties.haStyle.borderDownColor': '#ef5350',
+            'mainSeriesProperties.haStyle.wickUpColor': '#26a69a',
+            'mainSeriesProperties.haStyle.wickDownColor': '#ef5350',
+            'mainSeriesProperties.priceLineColor': '#3d85c6',
+            'mainSeriesProperties.priceLineWidth': 1,
+            'mainSeriesProperties.crossHairProperties.color': '#758696',
+            'mainSeriesProperties.crossHairProperties.style': 2,
+          },
+          loading_screen: { backgroundColor: '#131722', foregroundColor: '#26a69a' },
+          disabled_features: [
+            'header_symbol_search',
+            'header_compare',
+            'display_market_status',
+            'volume_force_overlay',
+          ],
+          enabled_features: [
+            'use_localstorage_for_settings',
+            'side_toolbar_in_fullscreen_mode',
+            'header_in_fullscreen_mode',
+            'items_favoriting',
+            'save_chart_properties_to_local_storage',
+            'drawing_templates',
+          ],
+        });
+      } catch (e) {
+        console.error('TradingView widget error:', e);
+      }
     };
-    document.head.appendChild(script);
+
+    // If TradingView is already loaded, create widget directly
+    if ((window as any).TradingView) {
+      createWidget();
+    } else {
+      // Load script only once
+      const existingScript = document.querySelector('script[src="https://s3.tradingview.com/tv.js"]');
+      if (existingScript) {
+        // Script exists but TradingView not ready yet, wait for it
+        const checkInterval = setInterval(() => {
+          if ((window as any).TradingView) {
+            clearInterval(checkInterval);
+            createWidget();
+          }
+        }, 100);
+        return () => {
+          clearInterval(checkInterval);
+          if (containerRef.current) containerRef.current.innerHTML = '';
+        };
+      } else {
+        const script = document.createElement('script');
+        script.src = 'https://s3.tradingview.com/tv.js';
+        script.async = true;
+        script.onload = createWidget;
+        document.head.appendChild(script);
+      }
+    }
 
     return () => {
       if (containerRef.current) {
