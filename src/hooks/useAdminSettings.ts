@@ -80,6 +80,8 @@ const DEFAULT_SETTINGS: AdminSettings = {
   registration_enabled: true,
   trading_enabled: true,
   demo_enabled: true,
+  google_login_enabled: false,
+  apple_login_enabled: false,
 };
 
 export function useAdminSettings() {
