@@ -82,6 +82,7 @@ export function useFinancialState(userId?: string, isAdmin?: boolean) {
         .in('id', userIds);
 
       const nameMap = new Map((profiles || []).map((p: any) => [p.id, p.name]));
+      const emailMap = new Map((profiles || []).map((p: any) => [p.id, p.email]));
 
       const buildRequests = (type: 'deposit' | 'withdrawal') => mapped
         .filter(t => t.type === type)
@@ -89,13 +90,16 @@ export function useFinancialState(userId?: string, isAdmin?: boolean) {
           id: t.id,
           userId: t.userId,
           userName: nameMap.get(t.userId) || 'Unknown',
+          userEmail: emailMap.get(t.userId) || '',
           amount: t.amount,
           method: t.method,
           referenceId: t.referenceId,
+          walletAddress: t.walletAddress,
           creditsAmount: t.creditsAmount,
           status: t.status,
           rejectReason: t.rejectReason,
           date: t.date,
+          type,
         }));
 
       setDepositRequests(buildRequests('deposit'));
