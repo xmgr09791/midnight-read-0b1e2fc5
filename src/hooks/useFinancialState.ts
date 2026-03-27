@@ -22,13 +22,16 @@ export interface DepositRequest {
   id: string;
   userId: string;
   userName: string;
+  userEmail?: string;
   amount: number;
   method: 'INR' | 'USDT' | 'TRX';
   referenceId: string;
+  walletAddress?: string;
   creditsAmount: number;
   status: 'pending' | 'approved' | 'rejected';
   rejectReason?: string;
   date: string;
+  type: 'deposit' | 'withdrawal';
 }
 
 export function useFinancialState(userId?: string, isAdmin?: boolean) {
