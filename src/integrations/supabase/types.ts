@@ -28,11 +28,14 @@ export type Database = {
           deposit_usdt_enabled: boolean
           email_support: string
           exchange_rate: number
+          favicon_url: string
           gift_amount: number
           gift_enabled: boolean
           id: number
+          logo_url: string
           registration_enabled: boolean
           risk_level: string
+          site_name: string
           tds_percentage: number
           telegram_bot_token: string
           telegram_channel: string
@@ -65,11 +68,14 @@ export type Database = {
           deposit_usdt_enabled?: boolean
           email_support?: string
           exchange_rate?: number
+          favicon_url?: string
           gift_amount?: number
           gift_enabled?: boolean
           id: number
+          logo_url?: string
           registration_enabled?: boolean
           risk_level?: string
+          site_name?: string
           tds_percentage?: number
           telegram_bot_token?: string
           telegram_channel?: string
@@ -102,11 +108,14 @@ export type Database = {
           deposit_usdt_enabled?: boolean
           email_support?: string
           exchange_rate?: number
+          favicon_url?: string
           gift_amount?: number
           gift_enabled?: boolean
           id?: number
+          logo_url?: string
           registration_enabled?: boolean
           risk_level?: string
+          site_name?: string
           tds_percentage?: number
           telegram_bot_token?: string
           telegram_channel?: string

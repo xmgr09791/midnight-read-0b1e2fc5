@@ -3,6 +3,9 @@ import { supabase } from '@/integrations/supabase/client';
 import { toast } from '@/hooks/use-toast';
 
 export interface AdminSettings {
+  site_name: string;
+  logo_url: string;
+  favicon_url: string;
   upi_id: string;
   upi_qr_url: string;
   usdt_address: string;
@@ -39,6 +42,9 @@ export interface AdminSettings {
 }
 
 const DEFAULT_SETTINGS: AdminSettings = {
+  site_name: 'TradePro',
+  logo_url: '',
+  favicon_url: '',
   upi_id: 'trading@ybl',
   upi_qr_url: '',
   usdt_address: 'TXrQ3aKNfBh7zWRvME5a9Vdc3jMBgRCvS7',
@@ -87,6 +93,9 @@ export function useAdminSettings() {
 
     if (data && !error) {
       setSettings({
+        site_name: data.site_name || DEFAULT_SETTINGS.site_name,
+        logo_url: data.logo_url || '',
+        favicon_url: data.favicon_url || '',
         upi_id: data.upi_id || DEFAULT_SETTINGS.upi_id,
         upi_qr_url: data.upi_qr_url || '',
         usdt_address: data.usdt_address || DEFAULT_SETTINGS.usdt_address,

@@ -4,6 +4,8 @@ import { useNavigate, useLocation } from 'react-router-dom';
 interface TradingSidebarProps {
   onAdminOpen: () => void;
   isAdmin?: boolean;
+  logoUrl?: string;
+  siteName?: string;
 }
 
 const navItems = [
@@ -18,18 +20,22 @@ const navItems = [
   { id: '/join', icon: Send, label: 'Join Us', color: 'text-primary' },
 ];
 
-export function TradingSidebar({ onAdminOpen, isAdmin }: TradingSidebarProps) {
+export function TradingSidebar({ onAdminOpen, isAdmin, logoUrl, siteName = 'BT' }: TradingSidebarProps) {
   const navigate = useNavigate();
   const location = useLocation();
 
   return (
     <aside className="hidden md:flex flex-col w-[72px] bg-card border-r border-border items-center py-4 gap-1.5 overflow-y-auto scrollbar-hide">
       {/* Logo */}
-      <div className="icon-3d icon-3d-md mb-4" style={{
+      <div className="icon-3d icon-3d-md mb-4 cursor-pointer" onClick={() => navigate('/')} style={{
         background: 'linear-gradient(145deg, hsl(153 80% 45%), hsl(153 100% 35%))',
         boxShadow: '4px 4px 12px hsl(222 67% 2% / 0.8), -2px -2px 8px hsl(153 40% 25% / 0.3), 0 0 20px hsl(153 100% 50% / 0.3)'
       }}>
-        <span className="text-primary-foreground font-black text-sm tracking-tight">BT</span>
+        {logoUrl ? (
+          <img src={logoUrl} alt={siteName} className="w-7 h-7 rounded-lg object-contain" />
+        ) : (
+          <span className="text-primary-foreground font-black text-sm tracking-tight">{siteName.substring(0, 2).toUpperCase()}</span>
+        )}
       </div>
       
       {navItems.map(item => {

@@ -8,9 +8,11 @@ interface AuthModalProps {
   onClose: () => void;
   onLogin: (email: string, password: string) => Promise<boolean>;
   onRegister: (name: string, email: string, password: string) => Promise<boolean>;
+  logoUrl?: string;
+  siteName?: string;
 }
 
-export function AuthModal({ isOpen, onClose, onLogin, onRegister }: AuthModalProps) {
+export function AuthModal({ isOpen, onClose, onLogin, onRegister, logoUrl, siteName = 'TradePro' }: AuthModalProps) {
   const [mode, setMode] = useState<'login' | 'register'>('login');
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
@@ -52,15 +54,19 @@ export function AuthModal({ isOpen, onClose, onLogin, onRegister }: AuthModalPro
           </button>
 
           <div className="flex items-center gap-3 mb-1">
-            <div className="w-11 h-11 rounded-xl bg-primary flex items-center justify-center shadow-lg shadow-primary/30">
-              <TrendingUp size={20} className="text-primary-foreground" />
+            <div className="w-11 h-11 rounded-xl bg-primary flex items-center justify-center shadow-lg shadow-primary/30 overflow-hidden">
+              {logoUrl ? (
+                <img src={logoUrl} alt={siteName} className="w-7 h-7 object-contain" />
+              ) : (
+                <TrendingUp size={20} className="text-primary-foreground" />
+              )}
             </div>
             <div>
               <h2 className="text-lg font-extrabold text-foreground leading-tight">
                 {mode === 'login' ? 'Welcome Back' : 'Get Started'}
               </h2>
               <p className="text-xs text-muted-foreground">
-                {mode === 'login' ? 'Sign in to continue trading' : 'Create your trading account'}
+                {mode === 'login' ? `Sign in to ${siteName}` : `Join ${siteName} today`}
               </p>
             </div>
           </div>
