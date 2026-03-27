@@ -93,6 +93,9 @@ export function useAdminSettings() {
 
     if (data && !error) {
       setSettings({
+        site_name: data.site_name || DEFAULT_SETTINGS.site_name,
+        logo_url: data.logo_url || '',
+        favicon_url: data.favicon_url || '',
         upi_id: data.upi_id || DEFAULT_SETTINGS.upi_id,
         upi_qr_url: data.upi_qr_url || '',
         usdt_address: data.usdt_address || DEFAULT_SETTINGS.usdt_address,
