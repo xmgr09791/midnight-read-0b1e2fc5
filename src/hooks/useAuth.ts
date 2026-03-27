@@ -52,6 +52,7 @@ export function useAuth() {
   useEffect(() => {
     const { data: { subscription } } = supabase.auth.onAuthStateChange(async (_event, session) => {
       if (session?.user) {
+        setShowAuthModal(false);
         setTimeout(() => loadProfile(session.user.id, session.user.email), 0);
       } else {
         setAuth({ isLoggedIn: false, user: null, isGuest: true, isAdmin: false, loading: false });
