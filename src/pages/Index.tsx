@@ -44,8 +44,8 @@ import RefundPage from '@/pages/RefundPage';
 import AboutPage from '@/pages/AboutPage';
 import { Footer } from '@/components/Footer';
 
-function PageWithFooter({ children }: { children: React.ReactNode }) {
-  return <div className="flex-1 flex flex-col overflow-y-auto">{children}<Footer /></div>;
+function PageWithFooter({ children, siteName }: { children: React.ReactNode; siteName?: string }) {
+  return <div className="flex-1 flex flex-col overflow-y-auto">{children}<Footer siteName={siteName} /></div>;
 }
 
 const Index = () => {
