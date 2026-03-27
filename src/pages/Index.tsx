@@ -134,24 +134,24 @@ const Index = () => {
               <ExecutionPanel investmentAmount={investmentAmount} onAmountChange={setInvestmentAmount} expiryTime={expiryTime} onExpiryChange={setExpiryTime} onTrade={handleTrade} balance={displayBalance} payout={selectedAsset.payout} />
             </div>
           } />
-          <Route path="/history" element={<PageWithFooter><HistoryPage tradeHistory={tradeHistory} /></PageWithFooter>} />
-          <Route path="/transactions" element={<PageWithFooter><TransactionHistory transactions={financial.transactions} /></PageWithFooter>} />
-          <Route path="/leaderboard" element={<PageWithFooter><LeaderboardPage /></PageWithFooter>} />
+          <Route path="/history" element={<PageWithFooter siteName={adminSettings.settings.site_name}><HistoryPage tradeHistory={tradeHistory} /></PageWithFooter>} />
+          <Route path="/transactions" element={<PageWithFooter siteName={adminSettings.settings.site_name}><TransactionHistory transactions={financial.transactions} /></PageWithFooter>} />
+          <Route path="/leaderboard" element={<PageWithFooter siteName={adminSettings.settings.site_name}><LeaderboardPage /></PageWithFooter>} />
           <Route path="/deposit" element={
-            <PageWithFooter><DepositPage requireAuth={auth.requireAuth} onDeposit={financial.addTransaction} userId={auth.user?.id} userName={auth.user?.name} userEmail={auth.user?.email} /></PageWithFooter>
+            <PageWithFooter siteName={adminSettings.settings.site_name}><DepositPage requireAuth={auth.requireAuth} onDeposit={financial.addTransaction} userId={auth.user?.id} userName={auth.user?.name} userEmail={auth.user?.email} /></PageWithFooter>
           } />
-          <Route path="/withdrawal" element={<PageWithFooter><WithdrawalPage balance={displayBalance} isDemo={isDemo} requireAuth={auth.requireAuth} userId={auth.user?.id} userName={auth.user?.name} userEmail={auth.user?.email} /></PageWithFooter>} />
-          <Route path="/referral" element={<PageWithFooter><ReferralPage /></PageWithFooter>} />
+          <Route path="/withdrawal" element={<PageWithFooter siteName={adminSettings.settings.site_name}><WithdrawalPage balance={displayBalance} isDemo={isDemo} requireAuth={auth.requireAuth} userId={auth.user?.id} userName={auth.user?.name} userEmail={auth.user?.email} /></PageWithFooter>} />
+          <Route path="/referral" element={<PageWithFooter siteName={adminSettings.settings.site_name}><ReferralPage /></PageWithFooter>} />
           <Route path="/profile" element={
-            <PageWithFooter><ProfilePage user={auth.user} isLoggedIn={auth.isLoggedIn} isDemo={isDemo} balance={displayBalance} realBalance={realBalance} demoBalance={balance} tradeHistory={tradeHistory} onLogout={auth.logout} onLoginClick={() => auth.setShowAuthModal(true)} isAdmin={auth.isAdmin} apkUrl={adminSettings.settings.apk_url} onAvatarUpdate={(url) => { if (auth.user) { auth.user.avatar_url = url; } }} /></PageWithFooter>
+            <PageWithFooter siteName={adminSettings.settings.site_name}><ProfilePage user={auth.user} isLoggedIn={auth.isLoggedIn} isDemo={isDemo} balance={displayBalance} realBalance={realBalance} demoBalance={balance} tradeHistory={tradeHistory} onLogout={auth.logout} onLoginClick={() => auth.setShowAuthModal(true)} isAdmin={auth.isAdmin} apkUrl={adminSettings.settings.apk_url} onAvatarUpdate={(url) => { if (auth.user) { auth.user.avatar_url = url; } }} /></PageWithFooter>
           } />
-          <Route path="/support" element={<PageWithFooter><SupportPage telegramSupport={adminSettings.settings.telegram_support} emailSupport={adminSettings.settings.email_support} /></PageWithFooter>} />
-          <Route path="/join" element={<PageWithFooter><JoinUsPage telegramChannel={adminSettings.settings.telegram_channel} telegramGroup={adminSettings.settings.telegram_group} /></PageWithFooter>} />
-          <Route path="/terms" element={<PageWithFooter><TermsPage /></PageWithFooter>} />
-          <Route path="/privacy" element={<PageWithFooter><PrivacyPage /></PageWithFooter>} />
-          <Route path="/guide" element={<PageWithFooter><UserGuidePage /></PageWithFooter>} />
-          <Route path="/refund" element={<PageWithFooter><RefundPage /></PageWithFooter>} />
-          <Route path="/about" element={<PageWithFooter><AboutPage telegramSupport={adminSettings.settings.telegram_support} emailSupport={adminSettings.settings.email_support} /></PageWithFooter>} />
+          <Route path="/support" element={<PageWithFooter siteName={adminSettings.settings.site_name}><SupportPage telegramSupport={adminSettings.settings.telegram_support} emailSupport={adminSettings.settings.email_support} /></PageWithFooter>} />
+          <Route path="/join" element={<PageWithFooter siteName={adminSettings.settings.site_name}><JoinUsPage telegramChannel={adminSettings.settings.telegram_channel} telegramGroup={adminSettings.settings.telegram_group} /></PageWithFooter>} />
+          <Route path="/terms" element={<PageWithFooter siteName={adminSettings.settings.site_name}><TermsPage /></PageWithFooter>} />
+          <Route path="/privacy" element={<PageWithFooter siteName={adminSettings.settings.site_name}><PrivacyPage /></PageWithFooter>} />
+          <Route path="/guide" element={<PageWithFooter siteName={adminSettings.settings.site_name}><UserGuidePage /></PageWithFooter>} />
+          <Route path="/refund" element={<PageWithFooter siteName={adminSettings.settings.site_name}><RefundPage /></PageWithFooter>} />
+          <Route path="/about" element={<PageWithFooter siteName={adminSettings.settings.site_name}><AboutPage telegramSupport={adminSettings.settings.telegram_support} emailSupport={adminSettings.settings.email_support} /></PageWithFooter>} />
           
           {/* Admin routes */}
           <Route path="/admin" element={<AdminLayout><AdminOverviewPage /></AdminLayout>} />
