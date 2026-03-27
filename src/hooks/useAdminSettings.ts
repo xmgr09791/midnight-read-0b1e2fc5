@@ -39,6 +39,8 @@ export interface AdminSettings {
   registration_enabled: boolean;
   trading_enabled: boolean;
   demo_enabled: boolean;
+  google_login_enabled: boolean;
+  apple_login_enabled: boolean;
 }
 
 const DEFAULT_SETTINGS: AdminSettings = {
@@ -78,6 +80,8 @@ const DEFAULT_SETTINGS: AdminSettings = {
   registration_enabled: true,
   trading_enabled: true,
   demo_enabled: true,
+  google_login_enabled: false,
+  apple_login_enabled: false,
 };
 
 export function useAdminSettings() {
@@ -129,6 +133,8 @@ export function useAdminSettings() {
         registration_enabled: data.registration_enabled ?? true,
         trading_enabled: data.trading_enabled ?? true,
         demo_enabled: data.demo_enabled ?? true,
+        google_login_enabled: data.google_login_enabled ?? false,
+        apple_login_enabled: data.apple_login_enabled ?? false,
       });
     }
     setLoading(false);

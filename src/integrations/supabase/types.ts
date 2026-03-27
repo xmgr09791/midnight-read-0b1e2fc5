@@ -17,6 +17,7 @@ export type Database = {
       admin_settings: {
         Row: {
           apk_url: string
+          apple_login_enabled: boolean
           bank_account_number: string
           bank_holder_name: string
           bank_ifsc: string
@@ -31,6 +32,7 @@ export type Database = {
           favicon_url: string
           gift_amount: number
           gift_enabled: boolean
+          google_login_enabled: boolean
           id: number
           logo_url: string
           registration_enabled: boolean
@@ -57,6 +59,7 @@ export type Database = {
         }
         Insert: {
           apk_url?: string
+          apple_login_enabled?: boolean
           bank_account_number?: string
           bank_holder_name?: string
           bank_ifsc?: string
@@ -71,6 +74,7 @@ export type Database = {
           favicon_url?: string
           gift_amount?: number
           gift_enabled?: boolean
+          google_login_enabled?: boolean
           id: number
           logo_url?: string
           registration_enabled?: boolean
@@ -97,6 +101,7 @@ export type Database = {
         }
         Update: {
           apk_url?: string
+          apple_login_enabled?: boolean
           bank_account_number?: string
           bank_holder_name?: string
           bank_ifsc?: string
@@ -111,6 +116,7 @@ export type Database = {
           favicon_url?: string
           gift_amount?: number
           gift_enabled?: boolean
+          google_login_enabled?: boolean
           id?: number
           logo_url?: string
           registration_enabled?: boolean
