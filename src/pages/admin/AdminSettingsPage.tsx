@@ -33,6 +33,43 @@ export default function AdminSettingsPage({ settings, onUpdate }: AdminSettingsP
           <h1 className="text-xl font-extrabold text-foreground">Platform Settings</h1>
         </div>
 
+        {/* Branding */}
+        <div className="glass-card rounded-xl p-5 space-y-4">
+          <h3 className="font-bold text-foreground flex items-center gap-2">
+            <Globe size={16} className="text-primary" /> Branding & Identity
+          </h3>
+          <p className="text-[10px] text-muted-foreground">Site name, logo, and favicon that appear across the entire platform.</p>
+          <div className="grid gap-3">
+            <div>
+              <label className="text-[10px] font-semibold text-muted-foreground uppercase tracking-[0.15em] mb-1.5 block flex items-center gap-1"><Type size={10} /> Site Name</label>
+              <input type="text" value={form.site_name} onChange={e => updateField('site_name', e.target.value)} placeholder="TradePro"
+                className="w-full h-10 bg-secondary border border-border rounded-lg px-3 text-sm text-foreground focus:outline-none focus:ring-1 focus:ring-primary/50" />
+            </div>
+            <div>
+              <label className="text-[10px] font-semibold text-muted-foreground uppercase tracking-[0.15em] mb-1.5 block flex items-center gap-1"><Image size={10} /> Logo URL</label>
+              <input type="text" value={form.logo_url} onChange={e => updateField('logo_url', e.target.value)} placeholder="https://example.com/logo.png"
+                className="w-full h-10 bg-secondary border border-border rounded-lg px-3 text-sm text-foreground font-mono focus:outline-none focus:ring-1 focus:ring-primary/50" />
+              {form.logo_url && (
+                <div className="mt-2 p-2 bg-secondary rounded-lg flex items-center gap-3">
+                  <img src={form.logo_url} alt="Logo preview" className="w-10 h-10 rounded-lg object-contain bg-background" onError={(e) => { (e.target as HTMLImageElement).style.display = 'none'; }} />
+                  <span className="text-[10px] text-muted-foreground">Preview</span>
+                </div>
+              )}
+            </div>
+            <div>
+              <label className="text-[10px] font-semibold text-muted-foreground uppercase tracking-[0.15em] mb-1.5 block flex items-center gap-1"><Image size={10} /> Favicon URL</label>
+              <input type="text" value={form.favicon_url} onChange={e => updateField('favicon_url', e.target.value)} placeholder="https://example.com/favicon.png"
+                className="w-full h-10 bg-secondary border border-border rounded-lg px-3 text-sm text-foreground font-mono focus:outline-none focus:ring-1 focus:ring-primary/50" />
+              {form.favicon_url && (
+                <div className="mt-2 p-2 bg-secondary rounded-lg flex items-center gap-3">
+                  <img src={form.favicon_url} alt="Favicon preview" className="w-6 h-6 rounded object-contain bg-background" onError={(e) => { (e.target as HTMLImageElement).style.display = 'none'; }} />
+                  <span className="text-[10px] text-muted-foreground">Preview</span>
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+
         {/* Master On/Off Toggles */}
         <div className="glass-card rounded-xl p-5 space-y-4">
           <h3 className="font-bold text-foreground flex items-center gap-2">
