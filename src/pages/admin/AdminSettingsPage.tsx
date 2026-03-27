@@ -122,6 +122,8 @@ export default function AdminSettingsPage({ settings, onUpdate }: AdminSettingsP
               { key: 'registration_enabled' as const, label: 'User Registration', icon: '👤' },
               { key: 'trading_enabled' as const, label: 'Live Trading', icon: '📈' },
               { key: 'demo_enabled' as const, label: 'Demo Mode', icon: '🎮' },
+              { key: 'google_login_enabled' as const, label: 'Google Login', icon: '🔵' },
+              { key: 'apple_login_enabled' as const, label: 'Apple Login', icon: '🍎' },
             ]).map(item => (
               <label key={item.key} className="flex items-center justify-between py-2.5 px-3 rounded-lg hover:bg-secondary/50 cursor-pointer transition-all">
                 <span className="text-sm text-foreground font-semibold flex items-center gap-2">

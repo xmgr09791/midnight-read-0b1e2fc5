@@ -192,7 +192,7 @@ const Index = () => {
       <MobileNav />
       {resultTrade && <ResultModal trade={resultTrade} onDismiss={dismissResult} />}
       {auth.isAdmin && <AdminPanel isOpen={adminOpen} onClose={() => setAdminOpen(false)} forcedDirection={forcedDirection} onForceDirection={forceDirection} />}
-      <AuthModal isOpen={auth.showAuthModal} onClose={() => auth.setShowAuthModal(false)} onLogin={auth.login} onRegister={auth.register} logoUrl={adminSettings.settings.logo_url} siteName={adminSettings.settings.site_name} />
+      <AuthModal isOpen={auth.showAuthModal} onClose={() => auth.setShowAuthModal(false)} onLogin={auth.login} onRegister={auth.register} logoUrl={adminSettings.settings.logo_url} siteName={adminSettings.settings.site_name} googleLoginEnabled={adminSettings.settings.google_login_enabled} appleLoginEnabled={adminSettings.settings.apple_login_enabled} />
     </div>
   );
 };
