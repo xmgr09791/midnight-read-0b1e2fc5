@@ -4,6 +4,8 @@ import { useNavigate, useLocation } from 'react-router-dom';
 interface TradingSidebarProps {
   onAdminOpen: () => void;
   isAdmin?: boolean;
+  logoUrl?: string;
+  siteName?: string;
 }
 
 const navItems = [
