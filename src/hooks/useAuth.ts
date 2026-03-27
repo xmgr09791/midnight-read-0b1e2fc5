@@ -94,7 +94,7 @@ export function useAuth() {
       return false;
     }
     setShowAuthModal(false);
-    toast({ title: 'Account created!', description: 'You are now logged in.' });
+    toast({ title: 'Account created!', description: 'Please check your email to verify your account before logging in.' });
     // Send TG notification
     sendNotification('registration', email, name);
     return true;
