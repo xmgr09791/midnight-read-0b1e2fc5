@@ -42,6 +42,9 @@ export interface AdminSettings {
 }
 
 const DEFAULT_SETTINGS: AdminSettings = {
+  site_name: 'TradePro',
+  logo_url: '',
+  favicon_url: '',
   upi_id: 'trading@ybl',
   upi_qr_url: '',
   usdt_address: 'TXrQ3aKNfBh7zWRvME5a9Vdc3jMBgRCvS7',
