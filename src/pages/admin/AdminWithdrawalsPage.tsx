@@ -16,7 +16,7 @@ export default function AdminWithdrawalsPage({ withdrawalRequests, onApprove, on
           <ArrowUpFromLine size={24} className="text-trading-red" />
           <h1 className="text-xl font-extrabold text-foreground">Withdrawal Requests</h1>
         </div>
-        <AdminDepositDesk deposits={withdrawalRequests} onApprove={onApprove} onReject={onReject} />
+        <AdminDepositDesk deposits={withdrawalRequests} onApprove={onApprove} onReject={onReject} type="withdrawal" />
       </div>
     </div>
   );

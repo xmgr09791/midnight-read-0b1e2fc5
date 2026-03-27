@@ -22,13 +22,16 @@ export interface DepositRequest {
   id: string;
   userId: string;
   userName: string;
+  userEmail?: string;
   amount: number;
   method: 'INR' | 'USDT' | 'TRX';
   referenceId: string;
+  walletAddress?: string;
   creditsAmount: number;
   status: 'pending' | 'approved' | 'rejected';
   rejectReason?: string;
   date: string;
+  type: 'deposit' | 'withdrawal';
 }
 
 export function useFinancialState(userId?: string, isAdmin?: boolean) {
@@ -75,10 +78,11 @@ export function useFinancialState(userId?: string, isAdmin?: boolean) {
       const userIds = [...new Set(mapped.map(t => t.userId))];
       const { data: profiles } = await supabase
         .from('profiles')
-        .select('id, name')
+        .select('id, name, email')
         .in('id', userIds);
 
       const nameMap = new Map((profiles || []).map((p: any) => [p.id, p.name]));
+      const emailMap = new Map((profiles || []).map((p: any) => [p.id, p.email]));
 
       const buildRequests = (type: 'deposit' | 'withdrawal') => mapped
         .filter(t => t.type === type)
@@ -86,13 +90,16 @@ export function useFinancialState(userId?: string, isAdmin?: boolean) {
           id: t.id,
           userId: t.userId,
           userName: nameMap.get(t.userId) || 'Unknown',
+          userEmail: emailMap.get(t.userId) || '',
           amount: t.amount,
           method: t.method,
           referenceId: t.referenceId,
+          walletAddress: t.walletAddress,
           creditsAmount: t.creditsAmount,
           status: t.status,
           rejectReason: t.rejectReason,
           date: t.date,
+          type,
         }));
 
       setDepositRequests(buildRequests('deposit'));

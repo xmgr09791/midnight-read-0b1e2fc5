@@ -16,7 +16,7 @@ export default function AdminDepositsPage({ depositRequests, onApprove, onReject
           <ArrowDownToLine size={24} className="text-trading-green" />
           <h1 className="text-xl font-extrabold text-foreground">Deposit Requests</h1>
         </div>
-        <AdminDepositDesk deposits={depositRequests} onApprove={onApprove} onReject={onReject} />
+        <AdminDepositDesk deposits={depositRequests} onApprove={onApprove} onReject={onReject} type="deposit" />
       </div>
     </div>
   );
