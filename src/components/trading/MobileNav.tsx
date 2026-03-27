@@ -14,20 +14,34 @@ export function MobileNav() {
   ];
 
   return (
-    <nav className="md:hidden fixed bottom-0 left-0 right-0 z-30 bg-card border-t border-border flex h-14 safe-bottom">
+    <nav className="md:hidden fixed bottom-0 left-0 right-0 z-30 bg-card/95 backdrop-blur-md border-t border-border flex h-16 safe-bottom">
       {navItems.map(item => {
         const isActive = location.pathname === item.id;
         return (
           <button
             key={item.id}
             onClick={() => navigate(item.id)}
-            className={`flex-1 flex flex-col items-center justify-center gap-0.5 transition-all ${
-              isActive ? 'text-primary' : 'text-muted-foreground'
-            }`}
+            className="mobile-nav-icon flex-1 gap-1"
           >
-            <item.icon size={18} strokeWidth={isActive ? 2.5 : 2} />
-            <span className={`text-[9px] font-semibold ${isActive ? 'text-primary' : ''}`}>{item.label}</span>
-            {isActive && <div className="w-4 h-0.5 rounded-full bg-primary mt-0.5" />}
+            <div className={`w-9 h-9 rounded-xl flex items-center justify-center transition-all duration-300 ${
+              isActive 
+                ? 'bg-primary/15 shadow-[0_0_12px_hsl(153_100%_50%/0.3),inset_0_1px_1px_hsl(153_60%_30%/0.3)]' 
+                : 'hover:bg-secondary/60'
+            }`}
+            style={isActive ? {
+              background: 'linear-gradient(145deg, hsl(153 60% 18%), hsl(153 40% 10%))',
+            } : {}}>
+              <item.icon 
+                size={18} 
+                strokeWidth={isActive ? 2.5 : 1.8} 
+                className={`transition-all duration-200 ${
+                  isActive ? 'text-primary icon-glow-green' : 'text-muted-foreground'
+                }`}
+              />
+            </div>
+            <span className={`text-[9px] font-bold transition-colors ${isActive ? 'text-primary' : 'text-muted-foreground'}`}>
+              {item.label}
+            </span>
           </button>
         );
       })}
