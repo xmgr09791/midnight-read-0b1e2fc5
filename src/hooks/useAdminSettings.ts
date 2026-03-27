@@ -3,6 +3,9 @@ import { supabase } from '@/integrations/supabase/client';
 import { toast } from '@/hooks/use-toast';
 
 export interface AdminSettings {
+  site_name: string;
+  logo_url: string;
+  favicon_url: string;
   upi_id: string;
   upi_qr_url: string;
   usdt_address: string;
