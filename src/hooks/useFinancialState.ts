@@ -78,7 +78,7 @@ export function useFinancialState(userId?: string, isAdmin?: boolean) {
       const userIds = [...new Set(mapped.map(t => t.userId))];
       const { data: profiles } = await supabase
         .from('profiles')
-        .select('id, name')
+        .select('id, name, email')
         .in('id', userIds);
 
       const nameMap = new Map((profiles || []).map((p: any) => [p.id, p.name]));
