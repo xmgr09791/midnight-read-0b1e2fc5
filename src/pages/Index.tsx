@@ -74,7 +74,7 @@ const Index = () => {
     }
   }, [adminSettings.settings.site_name, adminSettings.settings.favicon_url]);
 
-    if (!auth.user?.id) return;
+    const fetchBalance = useCallback(async () => {
     const { data } = await supabase
       .from('profiles')
       .select('balance, demo_balance')
