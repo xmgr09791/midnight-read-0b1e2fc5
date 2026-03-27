@@ -133,6 +133,8 @@ export function useAdminSettings() {
         registration_enabled: data.registration_enabled ?? true,
         trading_enabled: data.trading_enabled ?? true,
         demo_enabled: data.demo_enabled ?? true,
+        google_login_enabled: data.google_login_enabled ?? false,
+        apple_login_enabled: data.apple_login_enabled ?? false,
       });
     }
     setLoading(false);
